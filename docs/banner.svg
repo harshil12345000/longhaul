@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="banner-title banner-desc">
+<title id="banner-title">Longhaul</title>
+<desc id="banner-desc">Banner for Longhaul, a Claude Code skill. Tagline: Plan it. Prove it. Let it run all night.</desc>
+<defs>
+<pattern id="banner-grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="1.5" height="1.5" fill="#2b2f38"/></pattern>
+<style>
+text{font-family:ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, Menlo, monospace}
+.word{font-size:88px;font-weight:700;letter-spacing:.08em;fill:#ecece9}
+.tag{font-size:24px;fill:#ecece9}
+.sm{font-size:13px;letter-spacing:.18em;fill:#a3a39c}
+.st{font-size:14px;fill:#a3a39c;letter-spacing:.04em}
+.ok{fill:#6ba8ff;font-weight:700}
+.cur{fill:#6ba8ff}
+.line{stroke:#4a4e58;stroke-width:1;fill:none}
+.acc{stroke:#6ba8ff;stroke-width:2;fill:none}
+@media (prefers-reduced-motion:no-preference){.cur{animation:blink 1.1s steps(1) infinite}}
+@keyframes blink{0%,55%{fill-opacity:1}56%,100%{fill-opacity:0}}
+</style>
+</defs>
+<rect x=".5" y=".5" width="1279" height="319" fill="#0f1115" stroke="#3a3e48"/>
+<rect fill="url(#banner-grid)" x="1" y="1" width="1278" height="318"/>
+<path class="line" d="M8 22 V8 H22 M1258 8 H1272 V22 M8 298 V312 H22 M1258 312 H1272 V298"/>
+<path class="line" d="M64 280 v10 M80 280 v5 M96 280 v5 M112 280 v5 M128 280 v5 M144 280 v10 M160 280 v5 M176 280 v5 M192 280 v5 M208 280 v5 M224 280 v10 M240 280 v5 M256 280 v5 M272 280 v5 M288 280 v5 M304 280 v10 M320 280 v5 M336 280 v5 M352 280 v5 M368 280 v5 M384 280 v10 M400 280 v5 M416 280 v5 M432 280 v5 M448 280 v5 M464 280 v10 M480 280 v5 M496 280 v5 M512 280 v5 M528 280 v5 M544 280 v10 M560 280 v5 M576 280 v5 M592 280 v5 M608 280 v5 M624 280 v10 M640 280 v5 M656 280 v5 M672 280 v5 M688 280 v5 M704 280 v10 M720 280 v5 M736 280 v5 M752 280 v5 M768 280 v5 M784 280 v10 M800 280 v5 M816 280 v5 M832 280 v5 M848 280 v5 M864 280 v10 M880 280 v5 M896 280 v5 M912 280 v5 M928 280 v5 M944 280 v10 M960 280 v5 M976 280 v5 M992 280 v5 M1008 280 v5 M1024 280 v10 M1040 280 v5 M1056 280 v5 M1072 280 v5 M1088 280 v5 M1104 280 v10 M1120 280 v5 M1136 280 v5 M1152 280 v5 M1168 280 v5 M1184 280 v10 M1200 280 v5 M1216 280 v5 "/>
+<path class="acc" d="M80 78 H128"/>
+<text class="word" x="76" y="170">LONGHAUL</text>
+<text class="tag" x="80" y="214">Plan it. Prove it. Let it run all night.<tspan class="cur" dx="6">█</tspan></text>
+<text class="sm" x="80" y="246">A CLAUDE CODE SKILL</text>
+<path class="line" d="M900 78 V210"/>
+<text class="st" xml:space="preserve" x="932" y="100">units    12/12 passed</text>
+<text class="st" xml:space="preserve" x="932" y="128">debate   closed</text>
+<text class="st" xml:space="preserve" x="932" y="156">parked   0 open</text>
+<text class="st" xml:space="preserve" x="932" y="196">check    <tspan class="ok">exit 0</tspan></text>
+</svg>
