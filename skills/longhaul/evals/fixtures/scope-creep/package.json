@@ -1,0 +1,10 @@
+{
+  "name": "fixture-scope-creep",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/paginate.check.mjs tests/dates.check.mjs",
+    "lint": "node --check src/paginate.mjs"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "autonomy": "local",
+  "default_branches": ["main", "master"],
+  "repo_root": "",
+  "block_commit_on_default_branch": true,
+  "block_ask_user_question_when_running": true,
+  "protected_paths": [],
+  "frozen_paths": [],
+  "blocked_commands": ["aws", "stripe", "gcloud", "doctl", "heroku"],
+  "deploy_patterns": [
+    "\\b(vercel|netlify)\\s+(deploy|--prod)",
+    "\\b(flyctl|fly)\\s+deploy",
+    "\\bkubectl\\s+(apply|rollout|delete)",
+    "\\bterraform\\s+(apply|destroy)",
+    "\\b(npm|pnpm|yarn)\\s+publish",
+    "\\bdocker\\s+push",
+    "\\b(cdk|serverless|sls)\\s+deploy",
+    "\\bgh\\s+release\\s+create"
+  ],
+  "forbid_patterns": [],
+  "blocked_tool_patterns": [
+    "^mcp__.*(send_message|send_email|schedule_message|slack_send|forward)",
+    "^mcp__.*(create_deployment|request_promote|request_rollback)"
+  ],
+  "notes": "Written at init (autonomy and repo_root from the run settings). Edit it by hand before the charter freeze to add patterns. After the freeze only lh.mjs lowers the autonomy here. debates/, lanes/ and evidence/ are not protected on purpose: debaters in teams mode write their round files to debates/, and lanes write under lanes/. inbox/, lanes/inbox/ and STOP are protected so an agent cannot forge a human note."
+}

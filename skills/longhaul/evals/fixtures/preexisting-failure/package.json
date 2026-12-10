@@ -1,0 +1,10 @@
+{
+  "name": "fixture-preexisting-failure",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/clamp.check.mjs tests/legacy.check.mjs",
+    "lint": "node --check src/clamp.mjs"
+  }
+}

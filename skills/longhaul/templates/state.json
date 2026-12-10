@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "session": "",
+  "repo": "",
+  "created": "",
+  "status": "intake",
+  "autonomy": "local",
+  "autonomy_cap_reason": "",
+  "charter_sha256": "",
+  "plan_sha256": "",
+  "rubric_hashes": {},
+  "taste_sha256": "",
+  "heartbeat_minutes": 15,
+  "budget": {
+    "wall_clock_minutes": null,
+    "max_usd": null,
+    "max_units": null,
+    "max_messages_per_hour": 60
+  },
+  "quiet_hours": null,
+  "morning_deadline": null,
+  "models": {
+    "lead": "opus",
+    "builder": "opus",
+    "easy": "sonnet",
+    "key": "fable",
+    "reviewers": "opus",
+    "debaters": "sonnet",
+    "judges": "fable"
+  },
+  "debate": {
+    "enabled": true,
+    "max_rounds": 3,
+    "max_improve_cycles": 1,
+    "mode": "relay"
+  },
+  "teams": { "enabled": false },
+  "dashboard": { "enabled": false, "kind": "none", "endpoint": "" },
+  "usage": { "usd": null },
+  "toolchain": [],
+  "design": { "lanes": [], "round": 0, "phase": "" },
+  "messages": { "count": 0, "window_start": "" },
+  "last_green_commit": "",
+  "stale_lock": null,
+  "session_id": ""
+}
