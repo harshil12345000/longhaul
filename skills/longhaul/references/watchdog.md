@@ -14,8 +14,21 @@ Assumption this encodes: the session process can die or freeze at any time, and 
 | `scripts/install-watchdog.ps1` | registers or removes the scheduled task. Preview by default. |
 | `scripts/keepawake.ps1` | holds a system required request while a run is live. |
 | `scripts/watchdog.mjs` | the same stale rules in Node, for cron, systemd, launchd or any scheduler on any OS. Dry run by default. |
+| `scripts/install-watchdog.mjs` | macOS: writes and loads one launchd agent. Linux: prints a cron line. Preview by default. |
+| `scripts/keepawake.mjs` | macOS (`caffeinate`) and Linux (`systemd-inhibit`) version of keepawake. |
 
-The three PowerShell scripts are Windows PowerShell 5.1 compatible. All scripts here never ask a question and change no system setting. The installer only registers one task, and only with `-Apply`. `watchdog.mjs` launches something only with `--execute`.
+The three PowerShell scripts are for Windows (PowerShell 5.1 compatible). On a Mac or Linux use the two `.mjs` scripts next to them (Node 20 or later, nothing else to install). All scripts here never ask a question and change no system setting. The installers only register one task or agent, and only with `-Apply` or `--apply`. `watchdog.mjs` launches something only with `--execute`.
+
+## Mac quick start
+
+```
+node scripts/install-watchdog.mjs                      # preview: prints the launchd file, changes nothing
+node scripts/install-watchdog.mjs --apply              # writes ~/Library/LaunchAgents/com.longhaul.watchdog.plist and loads it
+node scripts/keepawake.mjs --run <RUN_DIR>             # in its own terminal tab: holds the Mac awake while the run is live
+node scripts/install-watchdog.mjs --uninstall --apply  # removes the agent
+```
+
+The agent runs `node watchdog.mjs --root <root> --execute` every 5 minutes as you, in your login session, and logs to `<root>/watchdog.log`. Its PATH includes the folder where `which claude` found Claude Code. `caffeinate -i -s` blocks idle sleep, and also system sleep while on AC power. Keep the lid open and the charger in. Closing the lid sleeps a Mac anyway unless an external display and keyboard are attached (Apple behavior, not tested here). All of this is unverified on a real Mac: test the plan at the bottom of this file before you trust a night to it.
 
 ## When the watchdog resumes a run
 
@@ -74,6 +87,8 @@ Limits, from the Microsoft documentation: the request cannot stop a user initiat
 
 Two layers work together: the Claude Desktop setting "Keep computer awake" (blocks idle sleep, not lid close) and `keepawake.ps1`. The intake checklist tells the user to leave the lid open, plug into AC power, and set the sleep timer on AC to never (a person makes that change, Longhaul does not).
 
+On a Mac use `keepawake.mjs` instead: it starts `caffeinate -i -s` as a child, checks `state.json` every 30 seconds, and kills the child when the run stops, after `--max-hours` (default 24), or on Ctrl+C. Check with `pmset -g assertions`. Linux uses `systemd-inhibit` the same way (`systemd-inhibit --list` shows it).
+
 ## The lid close and sleep caveat
 
 If the machine sleeps anyway, the session process is frozen or killed, the first call after wake may fail, and the first heartbeat gap is large. Treat wake as an expected event. Resume from the files and never assume the last tool call finished. Whether Windows Modern Standby suspends user processes during sleep depends on the hardware. `powercfg /a` shows the sleep states. Not tested here.
@@ -89,7 +104,7 @@ If the machine sleeps anyway, the session process is frozen or killed, the first
 | Do not start a new instance if running | stops two watchdogs overlapping | none expected |
 | Stop the task if it runs longer than | the default is 3 days and would kill a long resume | the installer sets no limit |
 
-Test plan before a night run: (1) run `watchdog.ps1 -DryRun` against a run with an old heartbeat and read the decisions. (2) Register the task with `install-watchdog.ps1 -Apply`. (3) Kill the session process and wait. Confirm a resume row appears and no second writer starts. (4) Sleep the machine for ten minutes and wake it. Confirm the next watchdog tick behaves. (5) Remove the task with `-Uninstall -Apply` if you do not want it.
+Test plan before a night run (on a Mac read `node watchdog.mjs --run <RUN_DIR>` for `watchdog.ps1 -DryRun`, `install-watchdog.mjs --apply` for `install-watchdog.ps1 -Apply`, and `--uninstall --apply` for `-Uninstall -Apply`): (1) run `watchdog.ps1 -DryRun` against a run with an old heartbeat and read the decisions. (2) Register the task with `install-watchdog.ps1 -Apply`. (3) Kill the session process and wait. Confirm a resume row appears and no second writer starts. (4) Sleep the machine for ten minutes and wake it. Confirm the next watchdog tick behaves. (5) Remove the task with `-Uninstall -Apply` if you do not want it.
 
 ## Other systems (sketch, untested)
 

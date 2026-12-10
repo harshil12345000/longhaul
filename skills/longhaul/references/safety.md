@@ -33,7 +33,7 @@ Worked examples are in profiles/generic.md and profiles/strict-repo.md.
 
 Use `auto` or `acceptEdits` with a narrow allow list. Never use `bypassPermissions`. The Claude Code docs reserve it for isolated machines without internet, and it spreads to every teammate in an agent team. Deny rules apply in every mode, so they are the hard floor.
 
-On native Windows Claude Code runs commands without an operating system sandbox, so deny rules and hooks are the only rails. A sandbox needs WSL 2 (verified in the docs, not tested here).
+On native Windows Claude Code runs commands without an operating system sandbox, so deny rules and hooks are the only rails. A sandbox needs WSL 2 (verified in the docs, not tested here). On macOS and Linux Claude Code has an optional operating system sandbox (the `/sandbox` command), a second rail under the deny rules. Turn it on for an overnight run if your version offers it (not tested here).
 
 In a non interactive run (`-p`) a blocked action does not execute and the run carries on. Silence is not success. At the end of every epoch read `permission_denials` from the JSON output of the run (or the transcript) and write one journal row, even when the count is zero. A denial that blocks a unit means park the unit. Do not retry the same action in a loop.
 
@@ -118,7 +118,7 @@ Put this in the run's project local settings (`.claude/settings.local.json`, not
 }
 ```
 
-macOS, Linux and WSL: the same shape with forward slashes, for example `"command": "node \"<SKILL_DIR>/scripts/guard.mjs\""`. If your Claude Code version offers a `shell` field or an exec form for hooks, prefer an exec form with the `node` path written out, because it avoids shell quoting problems (unverified here).
+macOS, Linux and WSL: the same shape with forward slashes (forward slashes also work on Windows, so one snippet can serve both), for example `"command": "node \"<SKILL_DIR>/scripts/guard.mjs\""`. If your Claude Code version offers a `shell` field or an exec form for hooks, prefer an exec form with the `node` path written out, because it avoids shell quoting problems (unverified here).
 
 Project settings cannot set `auto` or `bypassPermissions` as the default mode (verified in the docs). Pass `--permission-mode auto` on the command line, or choose `acceptEdits` in settings. The watchdog does this from `resume.json`.
 

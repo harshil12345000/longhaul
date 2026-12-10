@@ -94,7 +94,7 @@ Ask these as a single numbered list with the default shown. The user can answer 
 9. Taste references: links, screenshots, products you like and dislike, fonts or colors you pin. Default: sample from the repo's own design files, else a neutral default taste profile.
 10. When stuck: pick one: park the unit and move on (default), try one stronger model then park, or stop the run. Never "ask me", because nobody will be there.
 11. Models: lead, builder, reviewers, debaters, judges. Default: inherit the session model for the lead, a faster model for builders, a different model family for judges when available.
-12. Keep awake and outside watchdog: install now (needs a yes), skip, or later. Tell the user to leave the machine on power with the lid open.
+12. Keep awake and outside watchdog: install now (needs a yes), skip, or later. Tell the user to leave the machine on power with the lid open. Pick the scripts by system: Windows uses `install-watchdog.ps1` and `keepawake.ps1`, a Mac uses `install-watchdog.mjs` (launchd) and `keepawake.mjs` (caffeinate), Linux uses `watchdog.mjs` with cron or a systemd timer and `keepawake.mjs`. Preview first, apply only after the yes.
 
 ## Phase 7: readiness score and go
 
