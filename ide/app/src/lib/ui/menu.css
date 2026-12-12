@@ -1,0 +1,37 @@
+/* Shared look for menus, select lists and context menus (bits-ui content renders in a portal, so global). */
+.rt-menu {
+  z-index: 50;
+  min-width: 180px;
+  max-width: 360px;
+  max-height: min(420px, var(--bits-select-content-available-height, 420px));
+  overflow: auto;
+  padding: var(--s-1);
+  background: var(--bg-2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+  outline: none;
+  animation: rt-menu-in var(--dur-base) var(--ease-out);
+}
+.rt-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--row-height);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+.rt-menu-item[data-highlighted] { background: var(--bg-4); }
+.rt-menu-item[data-disabled] { color: var(--text-disabled); cursor: default; }
+.rt-menu-item.danger { color: var(--danger); }
+.rt-menu-item > svg { flex: none; color: var(--text-2); }
+.rt-menu-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rt-menu-text > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-menu-hint { font-size: var(--fs-11); color: var(--text-3); }
+.rt-menu-sep { height: 1px; margin: var(--s-1) calc(var(--s-1) * -1); background: var(--border-subtle); }
+.rt-menu-label { padding: var(--s-2) var(--s-3) var(--s-1); font-size: var(--fs-11); color: var(--text-3); font-weight: var(--w-medium); }
+@keyframes rt-menu-in { from { opacity: 0; transform: translateY(-4px); } }

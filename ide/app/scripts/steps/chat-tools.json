@@ -1,0 +1,10 @@
+[
+  {"wait": 1500},
+  {"click": "[data-testid=\"chat-new\"]", "settle": 700},
+  {"click": "[data-testid=\"tools-open\"]", "settle": 500},
+  {"expect": {"testid": "tools-popover"}},
+  {"click": "[data-testid=\"tools-add\"]", "settle": 400},
+  {"expect": {"sel": "[data-testid=\"tools-popover\"] [data-kind=\"server\"]"}},
+  {"expect": {"sel": "[data-testid=\"tools-popover\"]", "text": "tokens"}},
+  {"expect": {"testid": "tools-load-all", "text": "Load everything"}}
+]

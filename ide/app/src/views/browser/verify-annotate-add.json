@@ -1,0 +1,15 @@
+[
+  { "wait": 1200 },
+  { "type": { "sel": "[data-testid=\"browser-address\"]", "text": "localhost:5173/habits" } },
+  { "press": "Enter" },
+  { "expect": { "testid": "browser-title", "text": "Habits", "after": 900 } },
+  { "click": "[data-testid=\"browser-annotate\"]", "settle": 700 },
+  { "expect": { "testid": "browser-annotator" } },
+  { "eval": "(() => { const c = document.querySelector('[data-testid=\"browser-annotator\"] canvas'); const r = c.getBoundingClientRect(); const ev = (t, x, y) => c.dispatchEvent(new PointerEvent(t, { bubbles: true, button: 0, pointerId: 1, clientX: r.left + x * r.width, clientY: r.top + y * r.height })); ev('pointerdown', 0.1, 0.2); ev('pointermove', 0.4, 0.4); ev('pointerup', 0.4, 0.4); })()", "settle": 200 },
+  { "click": "[data-testid=\"annotate-add\"]", "settle": 500 },
+  { "expect": { "testid": "browser-annotator", "count": 0 } },
+  { "expect": { "sel": "[data-mock-webview]", "visible": true } },
+  { "click": "[data-testid=\"browser-annotate\"]", "settle": 700 },
+  { "press": "Escape", "settle": 300 },
+  { "expect": { "testid": "browser-annotator", "count": 0 } }
+]

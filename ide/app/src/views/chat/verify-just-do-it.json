@@ -1,0 +1,60 @@
+[
+ {
+  "wait": 1200
+ },
+ {
+  "click": "[data-testid=\"chat-new\"]",
+  "settle": 400
+ },
+ {
+  "click": "[data-testid=\"composer-permission\"] [data-mode=\"plan\"]",
+  "settle": 200
+ },
+ {
+  "type": {
+   "sel": "[data-testid=\"composer-input\"]",
+   "text": "Rename the pause helper"
+  }
+ },
+ {
+  "press": "Enter"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-card\"][data-stage=\"proposal\"]",
+   "after": 7000
+  }
+ },
+ {
+  "click": "[data-testid=\"plan-just-do-it\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"false\"]",
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"chat-message\"][data-role=\"user\"]:has-text(\"Go ahead with this plan now\")"
+  }
+ },
+ {
+  "expect": {
+   "testid": "plan-card",
+   "visible": false
+  }
+ },
+ {
+  "expect": {
+   "testid": "job-bar",
+   "visible": false
+  }
+ },
+ {
+  "expect": {
+   "testid": "permission-card",
+   "after": 6000
+  }
+ }
+]

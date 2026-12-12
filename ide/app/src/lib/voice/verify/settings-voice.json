@@ -1,0 +1,13 @@
+[
+  {"wait": 1200},
+  {"click": "[data-testid=\"settings-nav-voice\"]"},
+  {"expect": {"testid": "settings-voice", "after": 500}},
+  {"expect": {"testid": "voice-model-remove", "after": 300}},
+  {"expect": {"testid": "voice-model", "text": "on this computer"}},
+  {"click": "[data-testid=\"voice-model-remove\"]"},
+  {"expect": {"testid": "voice-model-download", "text": "31.9 MB", "after": 400}},
+  {"click": "[data-testid=\"voice-model-download\"]"},
+  {"expect": {"testid": "voice-model-remove", "after": 1400}},
+  {"expect": {"sel": "[data-testid=\"voice-send-after\"][aria-checked=\"false\"]"}},
+  {"expect": {"testid": "voice-key", "text": "Ctrl+Space"}}
+]

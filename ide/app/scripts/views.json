@@ -1,0 +1,259 @@
+{
+  "welcome": {
+    "testids": [
+      "titlebar",
+      "rail",
+      "statusbar",
+      "main",
+      "welcome-hero",
+      "provider-status",
+      "tonight-strip",
+      "home-long-horizon",
+      "demo-badge"
+    ],
+    "extraSteps": [
+      "scripts/steps/rail-nav.json",
+      "scripts/steps/g1-layout-settings.json",
+      "scripts/steps/palette-chat-search.json",
+      "scripts/steps/sidebar-chat-search.json",
+      {
+        "file": "scripts/steps/tour.json",
+        "testids": [
+          "tour-restart",
+          "sidebar-toggle"
+        ]
+      },
+      {
+        "file": "scripts/steps/sidebar-toggle.json",
+        "testids": [
+          "sidebar-toggle"
+        ]
+      },
+      {
+        "file": "scripts/steps/status-usage.json",
+        "testids": [
+          "statusbar",
+          "status-usage"
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "testids": [
+      "settings-nav-general",
+      "settings-nav-appearance",
+      "settings-nav-providers",
+      "settings-nav-runs",
+      "settings-nav-terminal",
+      "settings-nav-browser",
+      "settings-nav-editor",
+      "settings-nav-notifications",
+      "settings-nav-keybindings",
+      "settings-nav-storage"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ],
+    "extraSteps": [
+      "src/lib/voice/verify/settings-voice.json",
+      "scripts/steps/accounts-settings.json",
+      "scripts/steps/accounts-gate-settings.json",
+      "scripts/steps/account-email.json",
+      "scripts/steps/settings-long-horizon.json",
+      "scripts/steps/settings-slim.json",
+      "scripts/steps/settings-smart.json"
+    ]
+  },
+  "chat": {
+    "testids": [
+      "chat-list",
+      "composer",
+      "composer-send",
+      "composer-model",
+      "chat-sessions",
+      "context-bar"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ],
+    "extraSteps": [
+      "src/lib/voice/verify/chat-mic.json",
+      "src/lib/voice/verify/chat-mic-first-use.json",
+      "scripts/steps/jobs-shell.json",
+      "scripts/steps/vitals-card.json",
+      "scripts/steps/job-tab.json",
+      "scripts/steps/team-tab.json",
+      {
+        "file": "scripts/steps/endbar-pr-status.json",
+        "testids": [
+          "end-bar"
+        ]
+      },
+      "src/views/chat/verify-just-do-it.json",
+      "src/views/chat/verify-long-horizon.json",
+      "scripts/steps/accounts-picker.json",
+      "scripts/steps/accounts-gate-chat.json",
+      "scripts/steps/account-email-picker.json",
+      "scripts/steps/chat-fork.json",
+      "scripts/steps/chat-output.json",
+      "scripts/steps/effort-picker.json",
+      "scripts/steps/chat-manage.json",
+      "scripts/steps/g1-layout-chat.json",
+      "scripts/steps/v-view-chat.json",
+      "scripts/steps/chat-startup.json",
+      "scripts/steps/chat-window.json",
+      "scripts/steps/chat-ondemand.json",
+      "scripts/steps/chat-tools.json",
+      "scripts/steps/chat-compact.json",
+      "scripts/steps/chat-slash.json",
+      "scripts/steps/agents-team.json",
+      "scripts/steps/agents-compose.json",
+      "scripts/steps/agents-chip.json",
+      "scripts/steps/explorer-tab.json",
+      "src/views/browser/verify-chat.json",
+      {
+        "file": "scripts/steps/context-strip.json",
+        "testids": [
+          "chat-list"
+        ]
+      },
+      {
+        "file": "scripts/steps/job-explainer.json",
+        "testids": [
+          "chat-list"
+        ]
+      }
+    ]
+  },
+  "runs": {
+    "testids": [
+      "job-panel",
+      "job-tree",
+      "obligation-tree",
+      "night-timeline",
+      "prove-it",
+      "safety-card",
+      "fuel-meter",
+      "quota-pills",
+      "back-to-chat"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ]
+  },
+  "parley": {
+    "testids": [
+      "thread-list",
+      "steering-log"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ]
+  },
+  "review": {
+    "testids": [
+      "review-queue",
+      "review-card",
+      "morning-digest",
+      "trust-ledger",
+      "rail-badge-inbox"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ],
+    "extraSteps": [
+      "scripts/steps/review-counts.json"
+    ]
+  },
+  "taste": {
+    "testids": [
+      "style-brief",
+      "style-references",
+      "style-principles",
+      "style-directions"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ]
+  },
+  "files": {
+    "testids": [
+      "file-tree",
+      "editor",
+      "git-panel"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ]
+  },
+  "terminal": {
+    "testids": [
+      "term-tabs",
+      "term-viewport"
+    ],
+    "scenarios": [
+      "error"
+    ]
+  },
+  "browser": {
+    "testids": [
+      "browser-toolbar",
+      "browser-viewport"
+    ],
+    "scenarios": [
+      "error"
+    ],
+    "extraSteps": [
+      "src/views/browser/verify-pick.json",
+      "src/views/browser/verify-annotate.json",
+      "src/views/browser/verify-annotate-add.json"
+    ]
+  },
+  "memory": {
+    "testids": [
+      "memory-search",
+      "memory-list",
+      "memory-add",
+      "memory-waiting"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ],
+    "extraSteps": [
+      "scripts/steps/dialog-nav.json",
+      {
+        "file": "scripts/steps/memory-rail.json",
+        "testids": [
+          "rail",
+          "rail-memory"
+        ]
+      }
+    ]
+  },
+  "library": {
+    "testids": [
+      "library-tabs",
+      "library-skills",
+      "library-plugins",
+      "library-connectors",
+      "library-agents"
+    ],
+    "scenarios": [
+      "empty",
+      "error"
+    ],
+    "extraSteps": [
+      "scripts/steps/library-load.json",
+      { "file": "scripts/steps/library-slow.json", "testids": ["library-tabs"], "scenario": "slow" },
+      { "file": "scripts/steps/library-error.json", "testids": ["library-retry"], "scenario": "error" }
+    ]
+  }
+}

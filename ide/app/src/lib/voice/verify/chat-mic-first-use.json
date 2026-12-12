@@ -1,0 +1,48 @@
+[
+ {
+  "wait": 1200
+ },
+ {
+  "eval": "window.__voiceDemo.removeModel()"
+ },
+ {
+  "click": "[data-testid=\"mic-button\"]"
+ },
+ {
+  "expect": {
+   "testid": "voice-pop",
+   "text": "Talk instead of typing",
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "testid": "voice-model-download",
+   "text": "31.9 MB"
+  }
+ },
+ {
+  "click": "[data-testid=\"voice-model-download\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"voice-pop\"] [role=\"progressbar\"]",
+   "after": 150
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"listening\"]",
+   "after": 1400
+  }
+ },
+ {
+  "press": "Escape"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"idle\"]",
+   "after": 300
+  }
+ }
+]

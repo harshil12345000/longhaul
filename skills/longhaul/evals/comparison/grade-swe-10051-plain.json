@@ -1,0 +1,18 @@
+{
+ "applied_ok": true,
+ "f2p_failed": [],
+ "new_regressions": [],
+ "baseline_failures": [
+  "test_change_level_undo.py::test1",
+  "test_change_level_undo.py::test2",
+  "testing/logging/test_fixture.py::test_change_level_undo",
+  "testing/logging/test_fixture.py::test_clear_for_call_stage"
+ ],
+ "with_fix_failures": [
+  "test_change_level_undo.py::test1",
+  "test_change_level_undo.py::test2",
+  "testing/logging/test_fixture.py::test_change_level_undo"
+ ],
+ "passed": true,
+ "src_diff_lines": 24
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "users": [
+    { "id": 1, "name": "Ada Lovelace", "email": "Ada@Example.com" },
+    { "id": 2, "name": "Grace Brewster Hopper", "email": "grace@navy.example" },
+    { "id": 3, "name": "Plato", "email": "PLATO@academy.example" },
+    { "id": 4, "name": "Alan Turing", "email": "alan@bletchley.example" }
+  ]
+}

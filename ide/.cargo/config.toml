@@ -1,0 +1,8 @@
+[env]
+# ts-rs writes generated TypeScript here (relative to this folder). Run `cargo test -p longhaul-core` to regenerate.
+TS_RS_EXPORT_DIR = { value = "app/src/lib/ipc/gen", relative = true }
+TS_RS_LARGE_INT = "number"
+
+[resolver]
+# Minimum supported rustc is 1.93; prefer dependency versions that support it.
+incompatible-rust-versions = "fallback"

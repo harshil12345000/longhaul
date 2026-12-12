@@ -1,0 +1,10 @@
+[
+  { "wait": 1200 },
+  { "expect": { "testid": "rail-memory" } },
+  { "expect": { "testid": "rail-badge-memory", "text": "5" } },
+  { "click": "[data-testid=\"memory-approve-all\"]", "settle": 500 },
+  { "expect": { "testid": "rail-badge-memory", "count": 0, "after": 300 } },
+  { "eval": "location.hash = '#welcome'" },
+  { "wait": 700 },
+  { "expect": { "testid": "rail-memory" } }
+]

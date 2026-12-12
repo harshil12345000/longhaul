@@ -1,0 +1,188 @@
+{
+  "testids": [
+    "chat-list",
+    "composer",
+    "composer-send",
+    "composer-model",
+    "composer-effort",
+    "composer-permission",
+    "chat-sessions",
+    "context-bar",
+    "chat-new",
+    "project-list",
+    "project-row",
+    "project-add",
+    "thread-row",
+    "chat-message",
+    "tool-card",
+    "vitals",
+    "vitals-usage",
+    "vitals-context",
+    "right-panel-toggle",
+    "lh-toggle"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "wait": 1200
+    },
+    {
+      "click": "[data-testid=\"chat-new\"]",
+      "settle": 400
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"true\"]"
+      }
+    },
+    {
+      "click": "[data-testid=\"lh-toggle\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"false\"]",
+        "after": 200
+      }
+    },
+    {
+      "click": "[data-testid=\"composer-permission\"] [data-mode=\"default\"]"
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"composer-input\"]",
+        "text": "Add a test that pins the streak bug down"
+      }
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"chat-message\"][data-role=\"user\"]:has-text(\"pins the streak bug\")",
+        "after": 300
+      }
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"chat-message\"][data-role=\"assistant\"][data-streaming=\"true\"]",
+        "after": 900
+      }
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"composer-stop\"]"
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"composer-input\"]",
+        "text": "Also check the weekly summary"
+      }
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "testid": "queued-message",
+        "text": "Also check the weekly summary"
+      }
+    },
+    {
+      "click": "[data-testid=\"queued-message\"] [aria-label=\"Remove queued message\"]"
+    },
+    {
+      "expect": {
+        "testid": "queued-message",
+        "visible": false
+      }
+    },
+    {
+      "expect": {
+        "testid": "permission-card",
+        "after": 5000
+      }
+    },
+    {
+      "click": "[data-testid=\"permission-allow\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"chat-message\"][data-role=\"assistant\"]:has-text(\"All four streak tests pass\")",
+        "after": 5000
+      }
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"turn-footer\"]:has-text(\"Done in\")",
+        "after": 300
+      }
+    },
+    {
+      "eval": "(() => { if (document.querySelector('[data-testid=\"right-panel\"]')) document.querySelector('[data-testid=\"right-panel-toggle\"]').click(); })()"
+    },
+    {
+      "click": "[data-testid=\"right-panel-toggle\"]"
+    },
+    {
+      "expect": {
+        "testid": "right-panel",
+        "after": 400
+      }
+    },
+    {
+      "click": "[data-testid=\"right-panel-toggle\"]"
+    },
+    {
+      "expect": {
+        "testid": "right-panel",
+        "visible": false,
+        "after": 300
+      }
+    },
+    {
+      "click": "[data-testid=\"vitals-context\"]"
+    },
+    {
+      "expect": {
+        "testid": "session-card",
+        "after": 400
+      }
+    },
+    {
+      "press": "Escape"
+    },
+    {
+      "expect": {
+        "testid": "session-card",
+        "visible": false,
+        "after": 300
+      }
+    },
+    {
+      "click": "[data-testid=\"project-add\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"project-row\"][data-project=\"C:/dev/tideline-docs\"]",
+        "after": 500
+      }
+    },
+    {
+      "click": "[data-testid=\"project-row\"][data-project=\"C:/dev/tideline-docs\"] [data-testid=\"project-new-chat\"]"
+    },
+    {
+      "expect": {
+        "testid": "chat-empty",
+        "after": 400
+      }
+    },
+    {
+      "expect": {
+        "testid": "composer-input"
+      }
+    }
+  ]
+}

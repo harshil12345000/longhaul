@@ -1,0 +1,15 @@
+{
+ "applied_ok": true,
+ "f2p_failed": [
+  "testing/test_mark.py::test_mark_mro"
+ ],
+ "new_regressions": [],
+ "baseline_failures": [
+  "testing/test_mark.py::test_mark_mro"
+ ],
+ "with_fix_failures": [
+  "testing/test_mark.py::test_mark_mro"
+ ],
+ "passed": false,
+ "src_diff_lines": 59
+}

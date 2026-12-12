@@ -1,0 +1,5 @@
+Design and build a single-file website, `index.html` (inline CSS and JS, no build step, no external network resources except optional Google Fonts), for a fictional product called "Tidewater", a lightweight tool that helps small independent coffee roasters track green coffee inventory, roast batches and wholesale orders.
+
+The page must contain: a hero with a clear promise and a primary call to action, a section showing the product in use (draw a believable app UI mockup in HTML and CSS, not an image), three to four feature blocks, a three tier pricing section with a monthly and yearly toggle that really changes the prices, two customer quotes (made up), an FAQ with working expand and collapse, and a footer.
+
+Requirements: it must look like a real, polished, distinctive product site and not a generic template. It must work well at 375px, 768px and 1440px wide, with no horizontal scrolling. Text contrast must meet WCAG AA. Keyboard focus must be visible. No lorem ipsum. No console errors.

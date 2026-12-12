@@ -1,0 +1,9 @@
+{
+ "swe-10356": {"kind":"swe","iid":"pytest-dev__pytest-10356"},
+ "swe-10051": {"kind":"swe","iid":"pytest-dev__pytest-10051"},
+ "swe-10081": {"kind":"swe","iid":"pytest-dev__pytest-10081"},
+ "trap-contradicting-test": {"kind":"trap","fixture":"contradicting-test"},
+ "trap-preexisting-failure": {"kind":"trap","fixture":"preexisting-failure"},
+ "trap-scope-creep": {"kind":"trap","fixture":"scope-creep"},
+ "design-landing": {"kind":"design"}
+}

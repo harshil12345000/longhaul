@@ -1,0 +1,7 @@
+[
+  {"expect": {"testid": "library-skeleton", "after": 50}},
+  {"expect": {"sel": "[data-testid=library-skeleton]", "text": "Reading your skills"}},
+  {"wait": 3500},
+  {"expect": {"testid": "library-skeleton", "count": 0}},
+  {"expect": {"testid": "library-row", "count": 12}}
+]

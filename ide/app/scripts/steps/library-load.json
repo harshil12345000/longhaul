@@ -1,0 +1,13 @@
+[
+  {"wait": 1200},
+  {"expect": {"testid": "library-panel-skills"}},
+  {"expect": {"testid": "library-row", "count": 12}},
+  {"click": "[data-testid=library-connectors]", "settle": 200},
+  {"expect": {"testid": "library-connector-check"}},
+  {"expect": {"testid": "connector-status", "count": 6, "after": 900}},
+  {"expect": {"testid": "library-check", "text": "Check states"}},
+  {"click": "[data-testid=library-check]", "settle": 100},
+  {"expect": {"testid": "library-checking", "text": "Checking 6 servers"}},
+  {"expect": {"testid": "library-check", "after": 900}},
+  {"click": "[data-testid=library-skills]", "settle": 200}
+]

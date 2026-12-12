@@ -1,0 +1,11 @@
+[
+  { "click": "[data-testid=\"memory-review\"]", "settle": 400 },
+  { "expect": { "testid": "memory-review-dialog" } },
+  { "eval": "location.hash = '#taste'" },
+  { "wait": 900 },
+  { "expect": { "testid": "memory-review-dialog", "count": 0, "after": 300 } },
+  { "expect": { "testid": "view-error", "count": 0 } },
+  { "eval": "location.hash = '#memory'" },
+  { "wait": 600 },
+  { "expect": { "testid": "memory-review-dialog", "count": 0 } }
+]

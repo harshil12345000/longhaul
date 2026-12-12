@@ -1,0 +1,23 @@
+[
+  {"wait": 1200},
+  {"expect": {"testid": "composer-account", "text": "Default"}},
+  {"click": "[data-testid=\"composer-model\"]"},
+  {"expect": {"testid": "model-account", "text": "Claude · Default"}},
+  {"click": "[data-testid=\"effort-slider\"] .notch:nth-child(5)"},
+  {"expect": {"testid": "composer-effort", "text": "Max", "after": 300}},
+  {"click": "[data-testid=\"model-account\"]"},
+  {"expect": {"testid": "model-account-option", "count": 3}},
+  {"expect": {"sel": "[data-testid=\"model-account-option\"]:has-text(\"personal\")", "text": "Not signed in"}},
+  {"expect": {"sel": "[data-testid=\"model-picker\"] .note", "text": "Continue on"}},
+  {"click": "[data-testid=\"model-account-option\"]:has-text(\"work\")"},
+  {"expect": {"testid": "composer-account", "text": "Default", "after": 300}},
+  {"press": "Escape"},
+  {"click": "[data-testid=\"chat-new\"]"},
+  {"wait": 600},
+  {"click": "[data-testid=\"composer-model\"]"},
+  {"click": "[data-testid=\"model-account\"]"},
+  {"expect": {"sel": "[data-testid=\"model-picker\"] .note", "count": 0}},
+  {"click": "[data-testid=\"model-account-option\"]:has-text(\"work\")"},
+  {"expect": {"testid": "composer-account", "text": "work", "after": 300}},
+  {"click": "[data-testid=\"model-account\"]"}
+]

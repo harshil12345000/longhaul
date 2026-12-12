@@ -1,0 +1,88 @@
+# Builds the Longhaul desktop app on Windows and macOS and attaches the installers to a draft GitHub Release.
+# Runs on a version tag (v0.1.0, v0.2.0-beta.1, ...) or by hand. Code signing is off: the apps are unsigned.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  IDE_DIR: ide            # the Cargo workspace (crates and app/src-tauri)
+  APP_DIR: ide/app        # the Tauri app (package.json, src-tauri)
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            os: windows-latest
+            rust_target: ""
+            args: "--bundles nsis,msi"
+          - name: macOS Apple silicon
+            os: macos-latest
+            rust_target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin --bundles app,dmg"
+          - name: macOS Intel
+            os: macos-latest
+            rust_target: x86_64-apple-darwin
+            args: "--target x86_64-apple-darwin --bundles app,dmg"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: ${{ env.APP_DIR }}/pnpm-lock.yaml
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ env.IDE_DIR }} -> target
+
+      - name: Install app dependencies
+        working-directory: ${{ env.APP_DIR }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and attach to the release
+        uses: tauri-apps/tauri-action@v0.5.17   # pinned; check for a newer v0.5.x or pin by commit SHA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: ${{ env.APP_DIR }}
+          tauriScript: pnpm tauri
+          args: ${{ matrix.args }}
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+          releaseName: Longhaul ${{ github.ref_name }}
+          releaseBody: |
+            Unsigned builds. Windows: on the SmartScreen warning click More info, then Run anyway.
+            macOS: right click the app, Open, then Open again, or run
+            `xattr -dr com.apple.quarantine /Applications/Longhaul.app`.
+            You need Claude Code installed and signed in.
+          releaseDraft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+
+      - name: Keep the installers as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: longhaul-${{ matrix.os }}-${{ matrix.rust_target || 'x64' }}
+          path: |
+            ${{ env.IDE_DIR }}/target/release/bundle/nsis/*.exe
+            ${{ env.IDE_DIR }}/target/release/bundle/msi/*.msi
+            ${{ env.IDE_DIR }}/target/*/release/bundle/dmg/*.dmg
+          if-no-files-found: error

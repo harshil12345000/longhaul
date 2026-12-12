@@ -1,0 +1,120 @@
+{
+  "testids": [
+    "memory-search",
+    "memory-list",
+    "memory-add",
+    "memory-waiting"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "wait": 1200
+    },
+    {
+      "expect": {
+        "testid": "memory-waiting",
+        "text": "Waiting for your OK (5)"
+      }
+    },
+    {
+      "expect": {
+        "testid": "memory-graph",
+        "count": 0
+      }
+    },
+    {
+      "expect": {
+        "testid": "memory-filters",
+        "count": 0
+      }
+    },
+    {
+      "expect": {
+        "testid": "memory-stale"
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=memory-search]",
+        "text": "snake"
+      }
+    },
+    {
+      "expect": {
+        "testid": "memory-item",
+        "count": 2,
+        "after": 200
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=memory-search]",
+        "text": ""
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=memory-add-text]",
+        "text": "We deploy only after a green run"
+      }
+    },
+    {
+      "click": "[data-testid=memory-add-save]"
+    },
+    {
+      "expect": {
+        "testid": "toast",
+        "text": "Remembered",
+        "after": 400
+      }
+    },
+    {
+      "expect": {
+        "testid": "memory-list",
+        "text": "We deploy only after a green run"
+      }
+    },
+    {
+      "click": "[data-testid=memory-forget-one] >> nth=0"
+    },
+    {
+      "expect": {
+        "testid": "memory-waiting",
+        "text": "Waiting for your OK (4)",
+        "after": 300
+      }
+    },
+    {
+      "click": "[data-testid=memory-approve-one] >> nth=0"
+    },
+    {
+      "expect": {
+        "testid": "memory-waiting",
+        "text": "Waiting for your OK (3)",
+        "after": 300
+      }
+    },
+    {
+      "expect": {
+        "testid": "memory-list",
+        "text": "snake_case"
+      }
+    },
+    {
+      "click": "[data-testid=memory-review]",
+      "settle": 400
+    },
+    {
+      "expect": {
+        "testid": "memory-pending",
+        "count": 5
+      }
+    },
+    {
+      "press": "Escape",
+      "settle": 300
+    }
+  ]
+}

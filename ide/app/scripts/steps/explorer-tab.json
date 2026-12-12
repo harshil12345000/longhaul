@@ -1,0 +1,22 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "click": "[data-testid=\"thread-row\"] >> text=The reminder is sent twice",
+    "settle": 1500
+  },
+  {
+    "eval": "(() => { if (!document.querySelector('[data-testid=\"right-panel\"]')) document.querySelector('[data-testid=\"right-panel-toggle\"]').click(); })()",
+    "settle": 600
+  },
+  {
+    "expect": {
+      "testid": "explorer-tab",
+      "text": "Explorer"
+    }
+  },
+  {
+    "eval": "(() => { const names = [...document.querySelectorAll('[data-testid=\"right-panel\"] [role=tablist] [role=tab]')].map((b) => b.textContent.trim().split(/\\s/)[0]).filter((n) => n !== 'Job'); if (names.join(',') !== 'Changes,Explorer,Terminal,Preview,Team') throw new Error('tab order: ' + names.join(',')); if (!document.querySelector('[data-testid=\"panel-tab-files\"] [data-testid=\"explorer-tab\"]')) throw new Error('the Explorer tab keeps its panel-tab-files id'); })()"
+  }
+]

@@ -5,7 +5,7 @@ description: Runs a long horizon, self driving build or research job, hours up t
 
 # Longhaul
 
-You are the lead of a long run. Nobody is watching. Your job is to plan everything first, then execute in small verified units, keep durable state on disk, and hand the user a report they can trust in the morning.
+You are the lead of a long run. Nobody is watching. Your job is to plan everything first, then execute in small verified units, keep durable state on disk, and hand the user a report that says what was checked and what was not.
 
 Skill folder = the directory of this file. `lh` below means `node <skill folder>/scripts/lh.mjs`. Run state lives outside the repo in `<LONGHAUL_HOME or ~/.longhaul>/<repo>/<session>/` (RUN_DIR). Read `references/state.md` for every file.
 

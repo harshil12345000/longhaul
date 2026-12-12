@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "email": "ada@example.com",
+      "tags": []
+    },
+    {
+      "id": 2,
+      "firstName": "Grace",
+      "lastName": "Brewster Hopper",
+      "email": "grace@navy.example",
+      "tags": []
+    },
+    {
+      "id": 3,
+      "firstName": "Plato",
+      "lastName": "",
+      "email": "plato@academy.example",
+      "tags": []
+    },
+    {
+      "id": 4,
+      "firstName": "Alan",
+      "lastName": "Turing",
+      "email": "alan@bletchley.example",
+      "tags": []
+    }
+  ]
+}

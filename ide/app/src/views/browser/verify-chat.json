@@ -1,0 +1,21 @@
+[
+  { "wait": 1500 },
+  { "click": "[data-testid=\"thread-row\"] >> text=The reminder is sent twice", "settle": 1500 },
+  { "eval": "(() => { if (!document.querySelector('[data-testid=\"right-panel\"]')) document.querySelector('[data-testid=\"right-panel-toggle\"]').click(); })()", "settle": 600 },
+  { "click": "[data-testid=\"panel-tab-preview\"]", "settle": 900 },
+  { "expect": { "sel": "[data-testid=\"right-panel\"] [data-testid=\"browser-claude-switch\"]" } },
+  { "eval": "(() => { const s = document.querySelector('[data-testid=\"browser-claude-switch\"]'); if (s.getAttribute('aria-checked') !== 'false') throw new Error('the switch must start off'); })()" },
+  { "type": { "sel": "[data-testid=\"right-panel\"] [data-testid=\"browser-address\"]", "text": "localhost:5173/today" } },
+  { "press": "Enter" },
+  { "expect": { "sel": "[data-testid=\"right-panel\"] [data-testid=\"browser-title\"]", "text": "Today", "after": 900 } },
+  { "click": "[data-testid=\"right-panel\"] [data-testid=\"browser-pick\"]", "settle": 400 },
+  { "eval": "(() => { const f = document.querySelector('[data-mock-webview] iframe'); const d = f.contentDocument; const el = d.querySelector('a.btn'); el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); const o = { bubbles: true, cancelable: true, clientX: r.left + 6, clientY: r.top + 6 }; el.dispatchEvent(new f.contentWindow.MouseEvent('mousemove', o)); el.dispatchEvent(new f.contentWindow.MouseEvent('click', o)); })()", "settle": 900 },
+  { "click": "[data-testid=\"browser-quote\"]", "settle": 400 },
+  { "expect": { "testid": "composer-chip", "text": "a.btn" } },
+  { "expect": { "testid": "composer-send" } },
+  { "click": "[data-testid=\"browser-claude-switch\"]", "settle": 300 },
+  { "expect": { "testid": "browser-origin-ask", "text": "Claude wants to open docs.example.com", "after": 1300 } },
+  { "click": "[data-testid=\"browser-origin-ask\"] >> text=Allow for this chat", "settle": 300 },
+  { "expect": { "testid": "browser-origin-ask", "count": 0 } },
+  { "expect": { "testid": "browser-agent-banner", "text": "Claude is using this browser" } }
+]

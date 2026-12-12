@@ -1,0 +1,21 @@
+[
+  { "wait": 1200 },
+  { "expect": { "testid": "welcome-headline", "text": "Longhaul only keeps work that passed a check it couldn't edit." } },
+  { "press": "Control+k" },
+  { "expect": { "testid": "command-palette" } },
+  { "type": { "sel": "[data-testid=\"palette-input\"]", "text": "q" } },
+  { "expect": { "testid": "palette-chat-hit", "count": 0, "after": 500 } },
+  { "type": { "sel": "[data-testid=\"palette-input\"]", "text": "twice" } },
+  { "expect": { "testid": "palette-chat-hit", "text": "twice", "after": 900 } },
+  { "press": "Enter" },
+  { "expect": { "testid": "command-palette", "visible": false } },
+  { "expect": { "sel": "[data-view=\"chat\"]:not([hidden])", "count": 1, "after": 900 } },
+  { "expect": { "sel": ".thread.current", "text": "twice", "after": 600 } },
+  { "press": "Control+k" },
+  { "type": { "sel": "[data-testid=\"palette-input\"]", "text": "tideline-web" } },
+  { "expect": { "testid": "palette-chats", "text": "tideline-web", "after": 900 } },
+  { "type": { "sel": "[data-testid=\"palette-input\"]", "text": "quiet hours" } },
+  { "expect": { "testid": "palette-chat-hit", "text": "streak reset", "after": 900 } },
+  { "expect": { "sel": "[data-testid=\"palette-chat-hit\"] mark.hit", "text": "quiet hours" } },
+  { "expect": { "testid": "palette-chats-searching", "count": 0 } }
+]

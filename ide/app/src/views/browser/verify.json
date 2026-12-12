@@ -1,0 +1,24 @@
+{
+  "testids": ["browser-toolbar", "browser-viewport", "browser-address", "browser-title"],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    { "expect": { "testid": "browser-title", "text": "Start page", "after": 300 } },
+    { "type": { "sel": "[data-testid=\"browser-address\"]", "text": "localhost:5173/habits" } },
+    { "press": "Enter" },
+    { "expect": { "testid": "browser-title", "text": "Habits", "after": 700 } },
+    { "expect": { "sel": "[data-mock-webview]", "visible": true } },
+    { "expect": { "sel": "[data-testid=\"browser-address\"]", "visible": true } },
+    { "press": "Control+k" },
+    { "expect": { "sel": "[data-mock-webview]", "visible": false, "after": 200 } },
+    { "press": "Escape" },
+    { "expect": { "sel": "[data-mock-webview]", "visible": true, "after": 200 } },
+    { "type": { "sel": "[data-testid=\"browser-address\"]", "text": "localhost:3000" } },
+    { "press": "Enter" },
+    { "expect": { "testid": "browser-page-error", "text": "Nothing is answering", "after": 300 } },
+    { "expect": { "sel": "[data-mock-webview]", "visible": false } },
+    { "click": "button[aria-label=\"Back\"]" },
+    { "expect": { "testid": "browser-title", "text": "Habits", "after": 700 } }
+  ]
+}

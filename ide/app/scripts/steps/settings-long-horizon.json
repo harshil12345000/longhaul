@@ -1,0 +1,17 @@
+[
+  { "wait": 1200 },
+  { "click": "[data-testid=\"settings-nav-general\"]" },
+  { "expect": { "sel": "[data-setting=\"general.long_horizon_default\"]", "text": "New chats start with Long-horizon on" } },
+  { "expect": { "sel": "[data-setting=\"general.long_horizon_default\"]", "text": "Longhaul plans first, then offers to run big work as a checked job" } },
+  { "expect": { "sel": "[data-testid=\"settings-long-horizon-default\"][aria-checked=\"true\"]", "count": 1 } },
+  { "click": "[data-testid=\"settings-long-horizon-default\"]" },
+  { "expect": { "sel": "[data-testid=\"settings-long-horizon-default\"][aria-checked=\"false\"]", "count": 1, "after": 300 } },
+  { "expect": { "testid": "toast", "text": "New chats start with Long-horizon off" } },
+  { "eval": "if (JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.endsWith('prefs')))).longHorizonDefault !== false) throw new Error('pref not saved')" },
+  { "click": "[data-testid=\"toast\"] .act" },
+  { "expect": { "sel": "[data-testid=\"settings-long-horizon-default\"][aria-checked=\"true\"]", "count": 1, "after": 300 } },
+  { "type": { "sel": "[data-testid=\"settings-search\"] input, input[data-testid=\"settings-search\"]", "text": "long horizon" } },
+  { "expect": { "sel": "[data-setting=\"general.long_horizon_default\"]", "visible": true, "after": 400 } },
+  { "expect": { "sel": "[data-setting=\"appearance.theme\"]", "count": 0 } },
+  { "type": { "sel": "[data-testid=\"settings-search\"] input, input[data-testid=\"settings-search\"]", "text": "" } }
+]

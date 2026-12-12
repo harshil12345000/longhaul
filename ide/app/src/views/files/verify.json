@@ -1,0 +1,239 @@
+{
+  "testids": [
+    "file-tree",
+    "editor",
+    "git-panel"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "expect": {
+        "sel": "[data-testid=\"editor\"] .cm-content",
+        "text": "export function currentStreak",
+        "after": 400
+      }
+    },
+    {
+      "eval": "(() => { const t = document.querySelector('[data-testid=\"file-tree\"]'); for (const el of [t, ...t.querySelectorAll('*')]) if (el.scrollHeight > el.clientHeight + 4) el.scrollTop = el.scrollHeight; })()"
+    },
+    {
+      "wait": 200
+    },
+    {
+      "click": "[data-testid=\"file-tree\"] [data-path=\"README.md\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"editor\"] .cm-content",
+        "text": "tideline",
+        "after": 300
+      }
+    },
+    {
+      "click": "[data-testid=\"editor\"] .cm-content"
+    },
+    {
+      "press": "End"
+    },
+    {
+      "press": "x"
+    },
+    {
+      "expect": {
+        "sel": ".unsaved",
+        "visible": true
+      }
+    },
+    {
+      "press": "Control+s"
+    },
+    {
+      "expect": {
+        "sel": ".unsaved",
+        "visible": false,
+        "after": 250
+      }
+    },
+    {
+      "eval": "window.__longhaulMockFs.touch('README.md', '# tideline\\n\\nChanged by another program.\\n')"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"editor\"] .cm-content",
+        "text": "Changed by another program",
+        "after": 400
+      }
+    },
+    {
+      "click": "[data-testid=\"git-unstaged\"] [data-testid=\"git-file\"]:has-text(\"count.ts\")"
+    },
+    {
+      "expect": {
+        "testid": "diff-view",
+        "text": "+2",
+        "after": 500
+      }
+    },
+    {
+      "click": "[data-testid=\"diff-view\"] [data-testid=\"diff-comment-add\"] >> nth=-4"
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"diff-comment-input\"]",
+        "text": "Keep the comment shorter"
+      }
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "testid": "diff-comments",
+        "text": "Keep the comment shorter"
+      }
+    },
+    {
+      "click": "[data-testid=\"diff-comments-send\"]"
+    },
+    {
+      "eval": "(() => { const p = window.__longhaulComposerBridge.pending; if (!p || !p.text.includes('src/streaks/count.ts:15') || !p.text.includes('Keep the comment shorter')) throw new Error('composer got: ' + JSON.stringify(p)); })()"
+    },
+    {
+      "click": "[data-testid=\"git-unstaged\"] button[aria-label=\"Stage count.ts\"]"
+    },
+    {
+      "expect": {
+        "testid": "git-staged",
+        "text": "count.ts",
+        "after": 250
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"commit-message\"]",
+        "text": "Keep the zone of each check-in"
+      }
+    },
+    {
+      "click": "[data-testid=\"git-commit\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"toast\"]:has-text(\"Committed 2 files\")",
+        "after": 400
+      }
+    },
+    {
+      "expect": {
+        "testid": "git-staged",
+        "visible": false
+      }
+    },
+    {
+      "press": "Escape"
+    },
+    {
+      "eval": "(() => { const t = document.querySelector('[data-testid=\"file-tree\"]'); for (const el of [t, ...t.querySelectorAll('*')]) if (el.scrollHeight > el.clientHeight + 4) el.scrollTop = el.scrollHeight; })()"
+    },
+    {
+      "wait": 200
+    },
+    {
+      "click": "[data-testid=\"file-tree\"] [data-path=\"README.md\"]"
+    },
+    {
+      "press": "Control+p"
+    },
+    {
+      "expect": {
+        "testid": "quick-open-input",
+        "after": 300
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"quick-open-input\"]",
+        "text": "tztest"
+      }
+    },
+    {
+      "expect": {
+        "testid": "quick-open-item",
+        "text": "timezone.test.ts",
+        "after": 300
+      }
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "sel": ".crumbs",
+        "text": "timezone.test.ts",
+        "after": 300
+      }
+    },
+    {
+      "eval": "window.__longhaulPaneLab('changes', 360)"
+    },
+    {
+      "expect": {
+        "testid": "changes-pane",
+        "after": 400
+      }
+    },
+    {
+      "expect": {
+        "testid": "end-bar",
+        "text": "Copy branch name"
+      }
+    },
+    {
+      "click": "[data-testid=\"changes-file\"]:has-text(\"localDay.ts\") [data-testid=\"changes-undo\"]"
+    },
+    {
+      "click": "[data-testid=\"changes-undo-confirm\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"toast\"]:has-text(\"Undid the change\")",
+        "after": 400
+      }
+    },
+    {
+      "eval": "window.__longhaulPaneLab('files', 360)"
+    },
+    {
+      "expect": {
+        "testid": "files-pane",
+        "after": 300
+      }
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"files-pane\"] [data-testid=\"file-tree\"]",
+        "visible": false
+      }
+    },
+    {
+      "click": "[data-testid=\"files-pane\"] button[aria-label=\"Show files\"]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"files-pane\"] [data-testid=\"file-tree\"]",
+        "visible": true,
+        "after": 350
+      }
+    },
+    {
+      "click": "button:has-text(\"Back to Files\")"
+    },
+    {
+      "expect": {
+        "testid": "git-panel"
+      }
+    }
+  ]
+}

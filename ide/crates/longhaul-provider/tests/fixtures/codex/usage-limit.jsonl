@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"00000000-0000-4000-8000-0000000000c2"}
+{"type":"turn.started"}
+{"type":"error","message":"You've hit your usage limit. Try again later.","codexErrorInfo":"usageLimitExceeded"}
+{"type":"turn.failed","error":{"message":"You've hit your usage limit. Try again later."}}

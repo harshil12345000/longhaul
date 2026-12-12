@@ -1,0 +1,13 @@
+[
+  { "wait": 1200 },
+  { "click": "[data-testid=\"settings-nav-providers\"]", "settle": 500 },
+  { "expect": { "sel": "[data-setting=\"providers.smart_startup\"]", "text": "Smart startup" } },
+  { "expect": { "sel": "[data-setting=\"providers.smart_startup\"]", "text": "Chats start small. Your MCP servers and skills load when a chat needs or calls them." } },
+  { "expect": { "sel": "[data-testid=\"smart-startup\"][aria-checked=\"true\"]", "count": 1 } },
+  { "click": "[data-testid=\"smart-startup\"]", "settle": 500 },
+  { "expect": { "sel": "[data-testid=\"smart-startup\"][aria-checked=\"false\"]", "count": 1, "after": 300 } },
+  { "click": "[data-testid=\"smart-startup\"]", "settle": 500 },
+  { "expect": { "sel": "[data-testid=\"smart-startup\"][aria-checked=\"true\"]", "count": 1, "after": 300 } },
+  { "expect": { "sel": "[data-setting=\"providers.slim_startup\"]", "text": "Stronger" } },
+  { "eval": "document.querySelector('[data-setting=\"providers.smart_startup\"]').scrollIntoView({ block: 'center' })", "settle": 300 }
+]

@@ -1,0 +1,16 @@
+[
+  { "wait": 1500 },
+  { "click": "[data-testid=\"thread-row\"] >> text=The reminder is sent twice", "settle": 1500 },
+  { "eval": "(() => { if (!document.querySelector('[data-testid=\"right-panel\"]')) document.querySelector('[data-testid=\"right-panel-toggle\"]').click(); })()", "settle": 600 },
+  { "click": "[data-testid=\"panel-tab-team\"]", "settle": 1200 },
+  { "expect": { "testid": "team-summary", "text": "10 agents", "after": 600 } },
+  { "expect": { "testid": "team-summary", "text": "3 working" } },
+  { "eval": "(() => { const cards = [...document.querySelectorAll('[data-testid=\"right-panel\"] [data-testid=\"agent-card\"]')]; if (cards.length !== 5) throw new Error('working, waiting and failed show, done folds: expected 5 cards, found ' + cards.length); if (cards[0].dataset.state !== 'working') throw new Error('working agents come first, first is ' + cards[0].dataset.state); const panel = document.querySelector('[data-testid=\"right-panel\"]').getBoundingClientRect(); for (const c of cards) { const b = c.getBoundingClientRect(); if (b.right > panel.right + 1 || b.height > 70) throw new Error('card too tall or wider than the panel: ' + c.textContent); } const t = document.querySelector('[data-testid=\"agents-done-toggle\"]').textContent.replace(/\\s+/g, ' ').trim(); if (t !== 'Done (5)') throw new Error('done group label: ' + t); })()" },
+  { "expect": { "testid": "agent-waiting-on", "text": "waiting on Scheduler builder" } },
+  { "click": "[data-testid=\"right-panel\"] [data-testid=\"agent-row\"] >> nth=0", "settle": 400 },
+  { "expect": { "testid": "agent-jump" } },
+  { "click": "[data-testid=\"agents-done-toggle\"]", "settle": 400 },
+  { "expect": { "testid": "agent-card", "count": 10 } },
+  { "click": "[data-testid=\"agents-done-toggle\"]", "settle": 300 },
+  { "click": "[data-testid=\"right-panel\"] [data-testid=\"agent-row\"] >> nth=0", "settle": 300 }
+]

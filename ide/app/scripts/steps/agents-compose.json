@@ -1,0 +1,88 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "click": "[data-testid=\"thread-row\"] >> text=The reminder is sent twice",
+    "settle": 1500
+  },
+  {
+    "eval": "(() => { if (!document.querySelector('[data-testid=\"right-panel\"]')) document.querySelector('[data-testid=\"right-panel-toggle\"]').click(); })()",
+    "settle": 600
+  },
+  {
+    "click": "[data-testid=\"panel-tab-team\"]",
+    "settle": 1200
+  },
+  {
+    "expect": {
+      "testid": "team-compose",
+      "text": "Goes to all subagents",
+      "after": 400
+    }
+  },
+  {
+    "type": {
+      "sel": "[data-testid=\"team-say\"]",
+      "text": "@co"
+    },
+    "settle": 300
+  },
+  {
+    "expect": {
+      "testid": "team-mention",
+      "text": "Code reviewer"
+    }
+  },
+  {
+    "press": "Enter",
+    "settle": 300
+  },
+  {
+    "eval": "(() => { const v = document.querySelector('[data-testid=\"team-say\"]').value; if (v !== '@code-reviewer ') throw new Error('picking a name puts its tag in the box, got: ' + JSON.stringify(v)); })()"
+  },
+  {
+    "type": {
+      "sel": "[data-testid=\"team-say\"]",
+      "text": "@code-reviewer @planner hold the merge until the reminder tests pass"
+    },
+    "settle": 300
+  },
+  {
+    "press": "Escape",
+    "settle": 100
+  },
+  {
+    "expect": {
+      "testid": "team-compose-hint",
+      "text": "Goes to Code reviewer, Planner"
+    }
+  },
+  {
+    "click": "[data-testid=\"team-compose\"] button[type=submit]",
+    "settle": 1200
+  },
+  {
+    "expect": {
+      "sel": "[data-role=\"user\"]:has-text(\"[Message to Code reviewer, Planner] hold the merge until the reminder tests pass\")",
+      "after": 600
+    }
+  },
+  {
+    "eval": "(() => { const v = document.querySelector('[data-testid=\"team-say\"]').value; if (v) throw new Error('the box empties after sending, still: ' + v); const users = [...document.querySelectorAll('[data-role=\"user\"]')].map((u) => u.textContent); if (users.some((t) => /Message to all/.test(t) && /Code reviewer/.test(t))) throw new Error('a tagged message must not say all'); })()"
+  },
+  {
+    "type": {
+      "sel": "[data-testid=\"team-say\"]",
+      "text": "check in when you are done"
+    },
+    "settle": 200
+  },
+  {
+    "press": "Enter",
+    "settle": 1500
+  },
+  {
+    "eval": "(async () => { for (let i = 0; i < 40; i++) { const all = [...document.querySelectorAll('[data-role=\"user\"], [data-testid=\"queued-message\"]')].map((e) => e.textContent + ' ' + (e.getAttribute('title') || '')); if (all.some((t) => t.includes('[Message to all subagents] check in when you are done'))) return; await new Promise((r) => setTimeout(r, 150)); } throw new Error('an untagged message is sent or queued with the all prefix'); })()"
+  }
+]

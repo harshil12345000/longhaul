@@ -1,0 +1,8 @@
+[
+  {"wait": 1200},
+  {"click": "[data-testid=\"composer-model\"]"},
+  {"expect": {"sel": "[data-testid=\"model-account\"][title*=\"default@example.com\"]", "count": 1, "after": 800}},
+  {"click": "[data-testid=\"model-account\"]"},
+  {"expect": {"sel": "[data-testid=\"model-account-option\"][title*=\"work@example.com\"]", "count": 1}},
+  {"expect": {"sel": "[data-testid=\"model-account-option\"]:has-text(\"personal\")[title=\"Claude · personal\"]", "count": 1}}
+]

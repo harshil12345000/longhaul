@@ -1,0 +1,13 @@
+[
+  { "wait": 1200 },
+  { "type": { "sel": "[data-testid=\"browser-address\"]", "text": "localhost:5173/habits" } },
+  { "press": "Enter" },
+  { "expect": { "testid": "browser-title", "text": "Habits", "after": 900 } },
+  { "click": "[data-testid=\"browser-annotate\"]", "settle": 700 },
+  { "expect": { "testid": "browser-annotator" } },
+  { "expect": { "sel": "[data-mock-webview]", "visible": false } },
+  { "eval": "(() => { const c = document.querySelector('[data-testid=\"browser-annotator\"] canvas'); const r = c.getBoundingClientRect(); const ev = (t, x, y) => c.dispatchEvent(new PointerEvent(t, { bubbles: true, button: 0, pointerId: 1, clientX: r.left + x * r.width, clientY: r.top + y * r.height })); ev('pointerdown', 0.08, 0.2); ev('pointermove', 0.3, 0.32); ev('pointerup', 0.3, 0.32); document.querySelector('[data-testid=\"browser-annotator\"] button[aria-label=\"Arrow\"]').click(); ev('pointerdown', 0.6, 0.6); ev('pointermove', 0.36, 0.36); ev('pointerup', 0.36, 0.36); })()", "settle": 300 },
+  { "expect": { "sel": "[data-testid=\"browser-annotator\"] canvas[aria-label*=\"2 marks\"]" } },
+  { "type": { "sel": "[aria-label=\"Note for Claude\"]", "text": "The badge row needs a clearer status" } },
+  { "expect": { "testid": "annotate-add" } }
+]

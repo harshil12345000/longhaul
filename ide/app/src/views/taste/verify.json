@@ -1,0 +1,170 @@
+{
+  "testids": [
+    "style-brief",
+    "style-references",
+    "style-principles",
+    "style-directions",
+    "style-claude-reads"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "wait": 1200
+    },
+    {
+      "expect": {
+        "testid": "style-direction",
+        "count": 3
+      }
+    },
+    {
+      "press": "1"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"style-direction\"][aria-checked=\"true\"]",
+        "count": 1
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"style-why\"]",
+        "text": "it feels like a shop I would trust"
+      }
+    },
+    {
+      "click": "[data-testid=\"style-pick\"]"
+    },
+    {
+      "expect": {
+        "testid": "style-learned",
+        "text": "It feels like a shop I would trust."
+      }
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"style-principle\"][data-confidence=\"guess\"]"
+      }
+    },
+    {
+      "click": "[data-testid=\"style-stop\"]"
+    },
+    {
+      "expect": {
+        "testid": "style-direction",
+        "count": 3
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"style-ref-url\"]",
+        "text": "example.com/inspiration"
+      }
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "testid": "style-ref",
+        "count": 4
+      }
+    },
+    {
+      "click": "[data-testid=\"style-scope\"] [role=\"radio\"]:nth-child(2)"
+    },
+    {
+      "expect": {
+        "testid": "style-scope-note",
+        "text": "never applied silently"
+      }
+    },
+    {
+      "click": "[data-testid=\"style-scope\"] [role=\"radio\"]:nth-child(1)"
+    },
+    {
+      "click": "[data-testid=\"tab-copy\"]"
+    },
+    {
+      "expect": {
+        "testid": "copy-variants"
+      }
+    },
+    {
+      "press": "1"
+    },
+    {
+      "expect": {
+        "testid": "copy-progress",
+        "text": "1 of 3 picked"
+      }
+    },
+    {
+      "click": "[data-testid=\"tab-fine\"]"
+    },
+    {
+      "expect": {
+        "testid": "knob-list"
+      }
+    },
+    {
+      "expect": {
+        "testid": "preview-pane"
+      }
+    },
+    {
+      "eval": "(() => { const s = document.querySelector('[data-testid=line-search]'); window.__k = s.dataset.knob; window.__w = Number(s.dataset.rangeWidth); if (!window.__k || !(window.__w > 0)) throw new Error('no knob under line search'); })()"
+    },
+    {
+      "press": "2"
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "testid": "line-narrowed",
+        "text": "narrowed"
+      }
+    },
+    {
+      "eval": "(() => { const r = document.querySelector('[data-testid=knob-row][data-knob=\"' + window.__k + '\"]'); const w = Number(r.dataset.rangeWidth); if (!(w < window.__w)) throw new Error('range did not narrow: ' + window.__w + ' -> ' + w); })()"
+    },
+    {
+      "click": "[data-testid=\"tab-brief\"]"
+    },
+    {
+      "expect": {
+        "testid": "style-principles"
+      }
+    },
+    {
+      "click": "[data-testid=\"style-brief-preview\"]"
+    },
+    {
+      "expect": {
+        "testid": "style-brief-text",
+        "text": "Buttons say what they do",
+        "after": 300
+      }
+    },
+    {
+      "expect": {
+        "testid": "style-brief-dialog",
+        "text": "of 1200 characters"
+      }
+    },
+    {
+      "press": "Escape"
+    },
+    {
+      "expect": {
+        "testid": "style-brief-dialog",
+        "visible": false,
+        "after": 300
+      }
+    }
+  ]
+}
