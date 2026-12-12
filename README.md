@@ -258,6 +258,8 @@ Longhaul is young. This table says what works, what is still being proven, and w
 | Windows build | **Built** | Built and run locally. |
 | macOS build | **Unverified** | Not built or run yet. The release workflow will build it on GitHub's macOS runners at the first tagged release; nobody has run it on a Mac. |
 | Code signing | **Not yet** | See [Download](#download). |
+| Edits during a task | **Known gap** | While a builder works, do not edit files in the same project. Longhaul checks for outside changes only before a task starts, so an edit made during a task can be committed with it or restored away. |
+| Ignored files | **Known gap** | A file that Git ignores is not part of a task's recorded change, so a check that relies on one is not proven by the commit. |
 
 ---
 
