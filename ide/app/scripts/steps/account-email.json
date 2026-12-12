@@ -1,0 +1,23 @@
+[
+  {"wait": 1200},
+  {"click": "[data-testid=\"settings-nav-providers\"]"},
+  {"eval": "document.querySelector('[data-testid=\"accounts-panel\"]').scrollIntoView({block:'start'})"},
+  {"expect": {"testid": "account-row", "count": 4, "after": 700}},
+  {"expect": {"sel": "[data-account=\"claude-default\"] [data-testid=\"account-email\"]", "text": "default@example.com", "after": 600}},
+  {"expect": {"sel": "[data-account=\"claude-7f3a91c2\"] [data-testid=\"account-email\"]", "text": "work@example.com"}},
+  {"expect": {"sel": "[data-account=\"claude-2b8e04d1\"] [data-testid=\"account-email\"]", "count": 0}},
+  {"expect": {"sel": "[data-account=\"codex-default\"] [data-testid=\"account-email\"]", "count": 0}},
+  {"click": "[data-testid=\"settings-nav-general\"]"},
+  {"click": "[data-testid=\"settings-show-advanced\"]"},
+  {"expect": {"sel": "[data-testid=\"settings-show-advanced\"][aria-checked=\"true\"]"}},
+  {"click": "[data-testid=\"settings-nav-providers\"]"},
+  {"eval": "document.querySelector('[data-testid=\"accounts-panel\"]').scrollIntoView({block:'start'})"},
+  {"expect": {"sel": "[data-account=\"codex-default\"] [data-testid=\"account-email\"]", "text": "Email not available", "after": 600}},
+  {"expect": {"sel": "[data-account=\"claude-2b8e04d1\"] [data-testid=\"account-email\"]", "count": 0}},
+  {"expect": {"sel": "[data-account=\"claude-default\"] [data-testid=\"account-email\"]", "text": "default@example.com"}},
+  {"click": "[data-testid=\"settings-nav-general\"]"},
+  {"click": "[data-testid=\"settings-show-advanced\"]"},
+  {"expect": {"sel": "[data-testid=\"settings-show-advanced\"][aria-checked=\"false\"]"}},
+  {"click": "[data-testid=\"settings-nav-providers\"]"},
+  {"expect": {"sel": "[data-account=\"codex-default\"] [data-testid=\"account-email\"]", "count": 0, "after": 400}}
+]

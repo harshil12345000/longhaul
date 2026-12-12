@@ -1,0 +1,17 @@
+[
+  {"expect": {"sel": "[data-testid=\"sidebar\"] header [data-testid=\"sidebar-toggle\"]", "after": 1200}},
+  {"expect": {"sel": "[data-testid=\"titlebar\"] [aria-label=\"Hide sidebar\"]", "count": 0}},
+  {"eval": "const b = document.querySelector('[data-testid=sidebar-toggle]'); if (b.getAttribute('aria-label') !== 'Hide sidebar' || b.getAttribute('aria-expanded') !== 'true') throw new Error('toggle name or state is wrong')"},
+  {"eval": "const b = document.querySelector('[data-testid=sidebar-toggle]').getBoundingClientRect(), s = document.querySelector('[data-testid=sidebar]').getBoundingClientRect(); if (b.left - s.left > 12 || b.top - s.top > 10) throw new Error('toggle is not at the sidebar top left')"},
+  {"click": "[data-testid=\"sidebar-toggle\"]", "settle": 400},
+  {"expect": {"testid": "sidebar", "count": 0}},
+  {"expect": {"sel": "[data-testid=\"sidebar-stub\"] [data-testid=\"sidebar-toggle\"][aria-label=\"Show sidebar\"]"}},
+  {"eval": "const st = document.querySelector('[data-testid=sidebar-stub]').getBoundingClientRect(), r = document.querySelector('[data-testid=rail]').getBoundingClientRect(); if (Math.abs(st.left - r.right) > 1 || st.width > 40) throw new Error('stub is not a slim strip beside the rail')"},
+  {"click": "[data-testid=\"sidebar-toggle\"]", "settle": 400},
+  {"expect": {"testid": "sidebar"}},
+  {"expect": {"testid": "sidebar-stub", "count": 0}},
+  {"press": "Control+b", "settle": 400},
+  {"expect": {"testid": "sidebar", "count": 0}},
+  {"press": "Control+b", "settle": 400},
+  {"expect": {"testid": "sidebar"}}
+]

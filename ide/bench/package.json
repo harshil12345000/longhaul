@@ -1,0 +1,11 @@
+{
+  "name": "longhaul-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blind benchmark kit: plain claude -p versus the Longhaul kernel. Node only, no dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "selfcheck": "node bin/bench.mjs selfcheck"
+  }
+}

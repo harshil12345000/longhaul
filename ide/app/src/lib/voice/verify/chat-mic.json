@@ -1,0 +1,132 @@
+[
+ {
+  "wait": 1200
+ },
+ {
+  "expect": {
+   "testid": "mic-button"
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][aria-label=\"Dictate\"]"
+  }
+ },
+ {
+  "click": "[data-testid=\"mic-button\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"listening\"]",
+   "after": 500
+  }
+ },
+ {
+  "expect": {
+   "testid": "mic-level"
+  }
+ },
+ {
+  "expect": {
+   "testid": "voice-status",
+   "text": "Listening"
+  }
+ },
+ {
+  "expect": {
+   "testid": "voice-interim",
+   "text": "Add a test",
+   "after": 1300
+  }
+ },
+ {
+  "wait": 2600
+ },
+ {
+  "eval": "(() => { const v = document.querySelector('[data-testid=\"composer-input\"]').value; if (!v.includes('Add a test that pins the badge bug down')) throw new Error('words not in the box: ' + v); })()"
+ },
+ {
+  "click": "[data-testid=\"mic-button\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"idle\"]",
+   "after": 600
+  }
+ },
+ {
+  "expect": {
+   "testid": "voice-status",
+   "visible": false
+  }
+ },
+ {
+  "expect": {
+   "testid": "mic-level",
+   "visible": false
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"chat-message\"][data-role=\"user\"]:has-text(\"pins the badge bug down\")",
+   "count": 0
+  }
+ },
+ {
+  "eval": "window.dispatchEvent(new KeyboardEvent(\"keydown\",{key:\" \",code:\"Space\",ctrlKey:true,bubbles:true}))"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"listening\"]",
+   "after": 500
+  }
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "window.dispatchEvent(new KeyboardEvent(\"keyup\",{key:\" \",code:\"Space\",ctrlKey:true,bubbles:true}))"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"idle\"]",
+   "after": 800
+  }
+ },
+ {
+  "eval": "(() => { if (!document.querySelector(\"[data-testid=\\\"composer-input\\\"]\").value.includes(\"then run\")) throw new Error(\"hold to talk wrote nothing: \" + document.querySelector(\"[data-testid=\\\"composer-input\\\"]\").value); window.__before = document.querySelector(\"[data-testid=\\\"composer-input\\\"]\").value; })()"
+ },
+ {
+  "click": "[data-testid=\"mic-button\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"listening\"]",
+   "after": 500
+  }
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "press": "Escape"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"mic-button\"][data-phase=\"idle\"]",
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "testid": "voice-status",
+   "visible": false
+  }
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "(() => { if (document.querySelector(\"[data-testid=\\\"composer-input\\\"]\").value !== window.__before) throw new Error(\"cancelled words were written: \" + document.querySelector(\"[data-testid=\\\"composer-input\\\"]\").value); })()"
+ }
+]

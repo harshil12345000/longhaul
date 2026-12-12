@@ -1,0 +1,12 @@
+[
+  { "wait": 1500 },
+  { "click": "[data-testid=\"thread-row\"]:has([data-testid=\"chat-moon\"]) >> nth=0", "settle": 1000 },
+  { "eval": "(() => { if (!document.querySelector('[data-testid=\"right-panel\"]')) document.querySelector('[data-testid=\"right-panel-toggle\"]').click(); })()", "settle": 600 },
+  { "click": "[data-testid=\"panel-tab-team\"]", "settle": 1200 },
+  { "expect": { "testid": "thread-list", "after": 300 } },
+  { "expect": { "testid": "agent-row", "after": 1200 } },
+  { "eval": "(() => { const rows = [...document.querySelectorAll('[data-testid=\"right-panel\"] [data-testid=\"agent-row\"]')]; if (rows.length < 4) throw new Error('only ' + rows.length + ' agents'); const list = document.querySelector('[data-testid=\"right-panel\"] [data-testid=\"thread-list\"]').getBoundingClientRect(); for (const r of rows) { const b = r.getBoundingClientRect(); if (b.bottom > list.bottom + 1 || b.height < 20) throw new Error('agent row clipped: ' + r.textContent); } })()" },
+  { "expect": { "testid": "team-explainer", "text": "Rely on the verified ones" } },
+  { "eval": "(() => { const t = document.querySelector('[data-testid=\"team-explainer\"]').textContent; if (/every fact/i.test(t)) throw new Error('the explainer still claims every fact is checked'); })()" },
+  { "eval": "(() => { const list = document.querySelector('[data-testid=\"right-panel\"] [data-testid=\"thread-list\"]').getBoundingClientRect(); const ex = document.querySelector('[data-testid=\"team-explainer\"]').getBoundingClientRect(); if (ex.top - list.bottom > 24) throw new Error('gap of ' + Math.round(ex.top - list.bottom) + ' px above the explainer'); })()" }
+]

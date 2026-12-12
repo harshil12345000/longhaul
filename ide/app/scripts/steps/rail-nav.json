@@ -1,0 +1,232 @@
+[
+ {
+  "expect": {
+   "sel": "[data-testid=\"rail\"] button",
+   "count": 7,
+   "after": 0
+  }
+ },
+ {
+  "expect": {
+   "testid": "rail-runs",
+   "count": 0
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-welcome\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-review\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-memory\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-taste\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-library\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-chat\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-welcome\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-memory\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-chat\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-review\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-taste\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-chat\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-settings\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-chat\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-library\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-welcome\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-chat\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "eval": "location.hash = \"#runs\""
+ },
+ {
+  "wait": 900
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-view=\"runs\"]:not([hidden])",
+   "count": 1
+  }
+ },
+ {
+  "click": "[data-testid=\"rail-chat\"]",
+  "settle": 700
+ },
+ {
+  "expect": {
+   "testid": "view-error",
+   "count": 0,
+   "after": 300
+  }
+ }
+]

@@ -1,0 +1,16 @@
+[
+  { "wait": 1200 },
+  { "eval": "window.__longhaulPaneLab('changes', 360)" },
+  { "expect": { "testid": "end-bar", "text": "longhaul/streak-local-day", "after": 800 } },
+  { "expect": { "testid": "end-copy-branch", "visible": true } },
+  { "click": "[data-testid=\"end-open-pr\"]" },
+  { "expect": { "testid": "end-pr-link", "visible": true, "after": 1500 } },
+  { "click": "[data-testid=\"end-throw-away\"]" },
+  { "expect": { "testid": "end-throw-confirm", "text": "longhaul/streak-local-day", "after": 300 } },
+  { "click": "[data-testid=\"end-throw-confirm-go\"]" },
+  { "expect": { "sel": "text=Throwing away longhaul/streak-local-day", "visible": true, "after": 300 } },
+  { "expect": { "sel": "[data-testid=\"end-throw-away\"]:disabled", "count": 1 } },
+  { "click": "[data-testid=\"toast\"] button:has-text(\"Undo\")" },
+  { "expect": { "sel": "text=Kept longhaul/streak-local-day", "visible": true, "after": 300 } },
+  { "expect": { "sel": "[data-testid=\"end-throw-away\"]:disabled", "count": 0 } }
+]

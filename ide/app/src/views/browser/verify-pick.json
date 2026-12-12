@@ -1,0 +1,19 @@
+[
+  { "wait": 1200 },
+  { "type": { "sel": "[data-testid=\"browser-address\"]", "text": "localhost:5173/today" } },
+  { "press": "Enter" },
+  { "expect": { "testid": "browser-title", "text": "Today", "after": 900 } },
+  { "expect": { "testid": "browser-pick" } },
+  { "expect": { "testid": "browser-annotate" } },
+  { "expect": { "testid": "browser-claude-switch", "count": 0 } },
+  { "click": "[data-testid=\"browser-pick\"]", "settle": 400 },
+  { "expect": { "sel": ".pickbar", "text": "Click an element in the page" } },
+  { "eval": "(() => { const f = document.querySelector('[data-mock-webview] iframe'); const d = f.contentDocument; const el = d.querySelector('a.btn'); el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); const o = { bubbles: true, cancelable: true, clientX: r.left + 6, clientY: r.top + 6 }; el.dispatchEvent(new f.contentWindow.MouseEvent('mousemove', o)); if (!d.querySelector('[data-longhaul-picker]')) throw new Error('no picker overlay in the page'); el.dispatchEvent(new f.contentWindow.MouseEvent('click', o)); })()", "settle": 900 },
+  { "expect": { "testid": "browser-selection", "text": "a.btn" } },
+  { "eval": "(() => { const d = document.querySelector('[data-mock-webview] iframe').contentDocument; if (d.querySelector('[data-longhaul-picker]')) throw new Error('the picker overlay stayed in the page'); if (!document.querySelector('[data-testid=\"browser-selection\"] img')) throw new Error('no element picture'); })()" },
+  { "click": "[data-testid=\"browser-quote\"]", "settle": 300 },
+  { "expect": { "testid": "browser-selection", "count": 0 } },
+  { "click": "[data-testid=\"browser-pick\"]", "settle": 400 },
+  { "press": "p", "settle": 400 },
+  { "expect": { "sel": ".pickbar", "count": 0 } }
+]

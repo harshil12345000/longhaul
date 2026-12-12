@@ -1,0 +1,15 @@
+{
+  "testids": ["gallery", "gallery-dark", "gallery-light", "g-button-primary", "g-slider", "g-switch"],
+  "clicks": ["[data-testid=\"g-density\"]"],
+  "evals": [],
+  "sizes": "980x620,1440x900",
+  "steps": [
+    { "wait": 300 },
+    { "click": "[data-testid=\"g-show-toast\"]" },
+    { "expect": { "testid": "toast", "text": "Plan approved" } },
+    { "click": "[data-testid=\"g-open-dialog\"]" },
+    { "expect": { "sel": "[role=\"dialog\"]", "text": "Stop this run?" } },
+    { "press": "Escape" },
+    { "expect": { "sel": "[role=\"dialog\"]", "visible": false } }
+  ]
+}

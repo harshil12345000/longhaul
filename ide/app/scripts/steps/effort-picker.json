@@ -1,0 +1,16 @@
+[
+  {"wait": 1200},
+  {"click": "[data-testid=\"composer-model\"]", "settle": 400},
+  {"expect": {"testid": "effort-slider"}},
+  {"eval": "(() => { const s = document.querySelector('[data-testid=\"effort-slider\"]'); if (s.dataset.levels !== 'low medium high xhigh max') throw new Error('the slider shows the CLI levels, got ' + s.dataset.levels); const t = s.innerText.replace(/\\s+/g, ' ').trim(); if (t !== 'Low Medium High Extra high Max') throw new Error('notch names: ' + t); if (/quick|steady|deep/i.test(document.body.innerText)) throw new Error('old effort words are still on screen'); })()"},
+  {"eval": "document.querySelector('[data-testid=\"effort-slider\"]').focus()"},
+  {"press": "End", "settle": 300},
+  {"expect": {"testid": "composer-effort", "text": "Max"}},
+  {"press": "ArrowLeft", "settle": 300},
+  {"expect": {"testid": "composer-effort", "text": "Extra high"}},
+  {"expect": {"testid": "effort-sentence", "text": "slower"}},
+  {"press": "3", "settle": 300},
+  {"expect": {"testid": "composer-effort", "text": "High"}},
+  {"expect": {"testid": "effort-sentence", "text": "More thinking, slower, uses more of your limit"}},
+  {"eval": "(() => { const s = document.querySelector('[data-testid=\"effort-slider\"]'); if (s.getAttribute('aria-valuetext') !== 'High' || s.getAttribute('aria-valuemax') !== '5') throw new Error('slider aria: ' + s.getAttribute('aria-valuetext') + ' of ' + s.getAttribute('aria-valuemax')); const e = JSON.parse(localStorage.getItem('longhaul.chat.effort') || '{}'); if (!Object.values(e).includes('high')) throw new Error('the effort choice is remembered per chat'); })()"}
+]

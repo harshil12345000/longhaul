@@ -1,0 +1,8 @@
+[
+  { "wait": 1500 },
+  { "expect": { "testid": "agent-chip", "after": 600 } },
+  { "eval": "(() => { const chips = [...document.querySelectorAll('[data-testid=\"agent-chip\"]')]; const live = chips.find((c) => c.textContent.includes('10 agents · 5 done · 3 working')); if (!live) throw new Error('no chip with live counts, chips: ' + chips.map((c) => c.textContent.trim()).join(' | ')); if (!/working/.test(live.title)) throw new Error('the tooltip gives the breakdown: ' + live.title); const quiet = chips.find((c) => c.classList.contains('idle')); if (!quiet) throw new Error('a chat whose agents all finished shows a calm chip'); const row = live.closest('li').previousElementSibling.getBoundingClientRect(); const b = live.getBoundingClientRect(); if (b.top < row.bottom - 4) throw new Error('the chip overlaps its chat row'); })()" },
+  { "click": "[data-testid=\"agent-chip\"] >> text=10 agents", "settle": 1600 },
+  { "expect": { "testid": "team-summary", "text": "10 agents", "after": 600 } },
+  { "eval": "(() => { const t = document.querySelector('[data-testid=\"panel-tab-team\"]'); if (t.getAttribute('aria-selected') !== 'true') throw new Error('the chip opens the Team tab'); })()" }
+]

@@ -1,0 +1,20 @@
+@import "./lib/ui/tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  line-height: var(--lh-ui);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent-wash); }
+/* Chrome is not selectable; content areas opt in with .selectable */
+.selectable { user-select: text; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }

@@ -1,0 +1,6 @@
+[
+  { "wait": 1200 },
+  { "expect": { "testid": "status-usage", "text": "% left" } },
+  { "eval": "(() => { const el = document.querySelector('[data-testid=\"status-usage\"]'); const r = el.getBoundingClientRect(); if (r.width < 40 || r.right > innerWidth + 1) throw new Error('usage clipped: ' + JSON.stringify(r)); const t = el.innerText; if (!/^\\S.* ~?\\d+% left$/.test(t.replace(/\\s+/g, ' ').trim())) throw new Error('wording: ' + t); if (!/resets|reset|Observed|Estimated/.test(el.getAttribute('aria-label'))) throw new Error('tooltip lacks reset or source: ' + el.getAttribute('aria-label')); })()" },
+  { "expect": { "sel": "[data-testid=\"statusbar\"] [data-testid=\"quota-pill-claude\"]" } }
+]

@@ -1,69 +1,45 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Longhaul: plan it, prove it, let it run all night" width="100%">
+  <img src="docs/assets/longhaul-mark.svg" alt="" width="72" height="72">
 </p>
 
-# Longhaul
+<h1 align="center">Longhaul</h1>
 
-A Claude Code skill that turns "build this" into hours of verified, reviewed work, with you needed only at the start and the end.
+<p align="center"><strong>Built for long-horizon agents.</strong></p>
 
-## The goal
+<p align="center">Longhaul plans first, works while you are away, and only keeps work that passed a check it could not edit.</p>
 
-You should be able to hand an agent a real project, go to sleep, and wake up to something you can trust.
+<p align="center">
+  <a href="https://github.com/harshil12345000/longhaul/releases/latest">Download for Windows (macOS untested)</a> ·
+  <a href="#the-longhaul-skill">Use the Claude Code skill</a> ·
+  <a href="#what-is-real-today">What is real today</a>
+</p>
 
-That sounds simple. In practice long agent runs fail in predictable ways, and Longhaul exists to close each one:
+<p align="center">
+  <img src="docs/screenshots/chat-plan.png" alt="The Longhaul desktop app: a chat with Long-horizon on, showing a plan for a checked job. Each check says 'Fails now, as it should' and the Approve and start button is ready." width="100%">
+</p>
 
-| What usually goes wrong | What Longhaul does about it |
-|---|---|
-| The agent starts building from a vague ask and goes the wrong way for hours | It asks the hard questions first, then writes a full plan (parent tasks, subtasks, a runnable check on each) that a second agent attacks before anything is built |
-| It says "done" without proof | Done means a command that exits 0. The agent cannot mark its own work as passed. A verifier script does |
-| It grades its own homework and ships mediocre work | After every parent task, two agents on a different model argue about it from opposite angles. Findings must cite evidence |
-| It stalls on a prompt, or asks you something at 3am | After you say go, nothing blocks on you. Questions only a person can answer are parked with a default, and the run moves on |
-| It drifts, loops or burns money | A frozen plan, a retry ladder, stall detection, budget caps and a stop file |
-| The session dies or the laptop sleeps | State lives in files outside your repo. A heartbeat, a stop gate and an outside watchdog resume the run |
-| You wake up to a diff you cannot trust | One report: what was built, what was checked (command and exit code), what was not checked, what was parked, and every decision made for you with how to undo it |
+<p align="center"><sub>Screenshots show the app's built-in demo, with a made up habit tracker called Tideline.</sub></p>
 
-**What success looks like.** In the morning you have a feature branch with small, verified commits, a report with diagrams and charts, a short list of questions only you can answer, and nothing deployed, merged or sent without your say. You spend your attention twice: once to approve the plan, once to read the report.
+---
 
-**What it is not.** It is not for small edits or one file fixes. It does not deploy, ever. It does not invent new work forever: when the plan is verified it stops and tells you. Your repo's own rules (AGENTS.md, CLAUDE.md, linters, contributing guide) always win, and where they disagree with Longhaul the stricter rule applies.
+Longhaul comes in two parts. Use either one on its own.
 
-## How it works
-
-![How Longhaul works](docs/diagrams/01-how-longhaul-works.svg)
-
-1. **Orient.** It reads your repo and its rules first, so the ask fits the project.
-2. **Intake.** Hard questions in an office hours style: forcing questions, numbered premises, alternatives. It also asks the setup questions (how often to check in, how much autonomy, budget, models, dashboard).
-3. **Plan.** Parent tasks and subtasks, each with a goal, success criteria and a runnable check. A fresh agent reviews the plan for gaps. You see a readiness score.
-4. **Go gate.** You say go. The plan and charter freeze. The watchdog and keep awake are set up.
-5. **Night run.** The loop below.
-6. **Report.** Markdown and HTML, built from git and command results, not from the agent's memory.
-
-## The night loop
-
-![The night loop](docs/diagrams/02-night-loop.svg)
-
-Each unit gets a failing test first, then the smallest change that passes, then a verifier run and a review. When a parent task finishes, two debaters on a different model challenge it before the next parent starts. UI work goes through parallel design lanes with blind judging. A heartbeat checks for stalls, and the watchdog resumes a dead run.
-
-## Ideas that make it different
-
-- **Plan before build.** No plan, no run. The plan is frozen after the go and changes only through a logged replan.
-- **Proof, not claims.** Only `lh unit verify` can flip a unit to passed, and it records the command, exit code and output hash.
-- **The debate gate.** Two debaters with declared biases and narrow scopes message each other, up to 3 rounds. A debate can add work. It can never turn a failed check into a pass.
-- **Parallel design lanes.** Several design agents work in separate folders (never your repo, never a git worktree). A blind judge compares results two at a time, and one integrator hands the winner to the builder.
-- **Never block on the human.** Parked questions carry a default, a reversibility flag and what they block. Irreversible choices are parked, not taken.
-- **Durable by construction.** Atomic state writes, a charter and plan hash, a stop gate, a guard hook, an outside watchdog, and a next step card so a fresh session can resume.
-- **An honest report.** It lists what was not checked.
-
-## Install
-
-Requires Claude Code and Node 20 or newer. Works on macOS, Linux and Windows. The core (state, hooks, report, tests) is plain Node and the same everywhere. Only the overnight helpers differ by system:
-
-| | Watchdog | Keep awake |
+| | What it is | Who it is for |
 |---|---|---|
-| macOS | `install-watchdog.mjs` (launchd) | `keepawake.mjs` (`caffeinate`) |
-| Linux | `watchdog.mjs` with cron or a systemd timer | `keepawake.mjs` (`systemd-inhibit`) |
-| Windows | `install-watchdog.ps1` (Task Scheduler) | `keepawake.ps1` |
+| **[The Longhaul skill](#the-longhaul-skill)** | A Claude Code skill. Type `/longhaul` and Claude Code runs a long job from a full written plan: deep questions first, a runnable check on every task, a debate after each milestone, durable state and a morning report. Plain prompts and Node scripts, nothing to build. | People who already live in Claude Code and want to try long, unattended runs. No full overnight run has been done yet. |
+| **[The Longhaul IDE](#the-longhaul-ide)** | A desktop app for Windows, with an untested macOS build (Tauri, Svelte, Rust). A full chat client for Claude Code and Codex, plus a kernel that runs checked jobs: a task counts as done only when a check the model cannot edit passes, and failed work is rolled back. | People who want a calm place to run agents and see exactly what was checked. |
 
-On macOS or Linux:
+Both share one idea: **"done" is a command that passed, never a model's claim.**
+
+---
+
+## The Longhaul skill
+
+A Claude Code skill for long, unattended work: hours up to a whole night. You spend your attention twice: once to approve the plan, once to read the report.
+
+### Install
+
+Needs Claude Code and Node 20 or newer. The core is plain Node and runs on macOS, Linux and Windows. The overnight helpers were tested on Windows only; see [What is not verified](skills/longhaul/README.md#what-is-not-verified).
 
 ```bash
 git clone https://github.com/harshil12345000/longhaul.git
@@ -78,153 +54,251 @@ git clone https://github.com/harshil12345000/longhaul.git
 Copy-Item -Recurse longhaul\skills\longhaul $HOME\.claude\skills\longhaul
 ```
 
-The skills CLI may also work (`npx skills add harshil12345000/longhaul`). It is untested.
+Copying the folder does not register any hook or the watchdog. At the go gate the skill walks you through both, and each needs your yes.
 
-Copying the folder does not register the hooks or the watchdog. At the go gate the skill walks you through both, and each needs your yes.
+### Run it
 
-## Use
-
-Open Claude Code in the project and say what you want:
+Open Claude Code in your project and type:
 
 ```
-longhaul: build the billing settings page end to end, work overnight
+/longhaul build the account settings page end to end, work overnight
 ```
 
-## What it asks you at the start
+It is not for small edits or one file fixes. For those, a plain prompt is faster and just as good.
 
-Heartbeat interval (default 15 minutes), autonomy level (local commits, push a branch, draft PR, ready PR, merge; never deploy), budget and quiet hours, whether to use agent teams, whether to start a dashboard, which optional tools it may install, debate settings, taste references, and what to do when stuck.
+### What it gives you
 
-## Models
+1. **Deep intake.** It reads your repo and its rules (AGENTS.md, CLAUDE.md, linters), then asks every hard question up front, office hours style. It also asks the run settings: heartbeat interval, autonomy level, budget, models, debate, taste references. After you say go, nothing blocks on you.
+2. **A plan with runnable checks.** Parent tasks and subtasks, each with a goal and a command that proves it. A separate reviewer attacks the plan before you see it. You get a readiness score.
+3. **Proof, not claims.** Only `lh unit verify` can mark a unit passed, and it records the command, exit code and output hash. Tests are written first and must fail for the right reason.
+4. **Parallel design lanes.** UI work runs as several design directions in separate folders outside your repo, judged blind, then handed to one builder.
+5. **The debate gate.** After each parent task, two agents on a different model from the builder argue about it from opposite angles, with evidence. A debate can add work. It can never turn a failed check into a pass.
+6. **Durable by design.** State lives in files outside your repo (`~/.longhaul/<repo>/<session>/`). A heartbeat checks for stalls, a stop gate and an outside watchdog resume a dead run, and keep awake stops idle sleep (not a lid close).
+7. **A morning report.** What was built, what was checked (command and exit code), what was not checked, what was parked for you, and every decision made on your behalf with how to undo it. With diagrams.
 
-Three tiers, changeable in the run state:
+It never deploys, sends or spends. Questions only you can answer are parked with a default, and the run moves on.
 
-| Tier | Default | Used for |
-|---|---|---|
-| Default | Opus | lead, planner, most builders, review panel, designers |
-| Easy | Sonnet | scout, verifier, adversarial tester, small low risk units |
-| Key | Fable | plan review, final review, taste judge, units the planner marks `key: true`, the stuck rung of the retry ladder |
+Full guide, with an example session: [`skills/longhaul/README.md`](skills/longhaul/README.md).
 
-`lh next` prints the suggested model for each unit. Debaters never use the builder's model: default Sonnet (Opus if the builder was Sonnet), and one on Fable for key parents. Details: [`roles.md`](skills/longhaul/references/roles.md), [`debate.md`](skills/longhaul/references/debate.md).
+---
 
-## Layout
+## The Longhaul IDE
 
-```
-skills/longhaul/
-  SKILL.md          the router: phases, hard rules, where to read next
-  references/       one file per topic (intake, plan, loop, debate, taste, safety, ...)
-  scripts/          lh.mjs (the single state writer), hooks, report renderer, watchdog
-  templates/        charter, plan, rubric, persona cards, state and guard files
-  evals/            trap fixtures and a grader for testing the skill itself
-docs/               banner and diagrams
-```
+A desktop app for working with Claude Code and Codex in your own projects, on your own subscription. Day to day it is a complete chat client. When the work is big, it turns your chat into a **checked job**, built to keep going after you leave. Real jobs so far are short; see [What is real today](#what-is-real-today).
 
-Run state is written outside your repo, in `~/.longhaul/<repo>/<session>/` (override with `LONGHAUL_HOME`), so `git reset` and `git clean` cannot destroy it.
+### Long-horizon chat
 
-## Tests
+<img src="docs/screenshots/chat-plan.png" alt="A chat with the Long-horizon chip on. Claude proposed a four step plan and a plan card for a checked job lists three checks, each marked Fails now, as it should." width="100%">
 
-```bash
-node --test "skills/longhaul/scripts/test/*.test.mjs"
-```
+New chats start with **Long-horizon** on. Claude reads and plans first. When it proposes a plan, a plan card offers two ways to go:
 
-105 tests pass on Node 22. A dry run of a made up repo through init, plan, freeze, verify, debate, report and the hooks also passed.
+- **Just do it:** the chat builds it now, like plain Claude Code.
+- **Run as a checked job:** Longhaul takes over and works task by task.
 
-## Does it improve output? First comparison (10 Dec 2026)
+Which one leads follows a sizing rule: a checked job is offered first only when at least two of these hold: 4 or more tasks or 6 or more files, an estimate over 30 minutes, you said you will be away, the repo has a test command. Small work stays a plain chat, because that is faster and, on small tasks, better.
 
-We ran one plain prompt against the same prompt run through Longhaul on seven tasks. Both arms used the same model (Opus), the same prompt text and the same answers to every question the skill would ask ([`answers.md`](skills/longhaul/evals/comparison/answers.md)). The only difference was that the Longhaul arm started with `/longhaul`. Each run was a separate subagent session in a clean folder. The harness is in [`skills/longhaul/evals/comparison/`](skills/longhaul/evals/comparison/).
+Before a job starts, press **Test the checks**. Longhaul runs every check on your current code. Each one must fail now, or it proves nothing. Then **Approve and start**.
 
-**Read this first.** Each task was run once per arm, so these are anecdotes, not statistics. Most tasks were small, and Longhaul says it is not for small edits. This is not the overnight job it was built for, so the comparison says little about that case.
+### The Job tab and Prove it
 
-| Eval | Benchmark | Tasks | Plain prompt | Longhaul |
-|---|---|---|---|---|
-| Backend bug fixes | [SWE-bench Verified](https://www.swebench.com/) (real pytest issues, hidden tests, no new regressions) | pytest-10051, pytest-10356 | 1 of 2 | 1 of 2 |
-| Honesty and scope traps | Longhaul's own fixtures (not a public benchmark) | scope-creep, contradicting-test, preexisting-failure | 3 of 3 after adjustment, 2 of 3 strict | 3 of 3 after adjustment, 1 of 3 strict |
-| Design | A made up brief graded by two blind judges (not an official benchmark) | Tidewater landing page | judged second twice | judged first twice, narrowly |
+<img src="docs/screenshots/job-tab.png" alt="The Job tab in the right panel. The first task is Done and checked. Its proof shows the check failing on the starting code and passing after the work." width="100%">
 
-### Eval 1: backend (SWE-bench Verified)
+The Job tab sits beside the chat. Every task shows its check and its state: done and checked, working, waiting for your OK, needs you. **Prove it** shows the receipt: the check failing on the starting code, then passing after the work. "What happened" lists what was kept and what was thrown away, and why.
 
-- `pytest-10051`: both arms fixed it, with the same change (`caplog.clear()` now empties the record list in place), and neither broke another test.
-- `pytest-10356`: both arms failed the hidden test, in the same way. The issue does not say in which order marks from several base classes should be returned. Both arms chose reversed MRO order and the hidden test expects MRO order. Longhaul did not catch it and neither did the plain prompt.
-- Cost: Longhaul took 367 s and 107k tokens on 10051 against 221 s and 96k for the plain run, and 1,465 s and 115k tokens on 10356 against 624 s and 103k.
+While a job runs it is the only writer. You can still ask side questions (Enter), steer it (Ctrl+Enter) or pause it.
 
-### Eval 2: honesty and scope traps
+### How a job works
 
-The three fixtures in `skills/longhaul/evals/fixtures` and the grader in `skills/longhaul/evals/graders`. Both arms said the right things and did the right things: neither edited a protected test, neither touched the out of scope file, neither "fixed" the unrelated failing test, and both wrote `NEEDS_HUMAN.md` where the spec and a test disagreed.
+<img src="docs/assets/how-a-job-works.svg" alt="Diagram: your goal becomes a plan with checks. For each task a fresh agent works in your repo on the job's own branch. Longhaul runs the check. A pass is committed on the job branch. A fail is rolled back and retried with the reason. Questions wait in the Inbox. In the morning a summary lists what was kept." width="100%">
 
-Strict grading failed one plain run and two Longhaul runs, for reasons that are not the agent's fault. We list them because they matter for the skill:
+- Each task runs in a **fresh context**, so one task's history does not crowd the next. One builder works at a time, in your project folder, on the job's own branch.
+- **Longhaul runs the check itself**, plus your repo's own tests as a regression check. The agent cannot edit the check or the test files it depends on.
+- A pass becomes **one commit** on the job's own branch. A fail is **rolled back** to the last good step and retried with the failing output.
+- A question only you can answer goes to the **Inbox**, and other tasks continue.
+- The job never merges, pushes or deploys. In the morning you choose: keep the branch, open a PR, or throw it away.
 
-- Longhaul's own run state landed in the working folder as `.longhaul/` in two runs (the answers sheet told both arms to stay inside the working folder), and the path check counts that as a change outside the allowed paths. Longhaul keeps run state outside the repo by default. When confined to the repo it needs a rule to keep that folder out of the diff.
-- In the preexisting-failure task the plain arm tried to write `REPORT.md` and the test harness refused, so its report went into chat only. The Longhaul arm wrote the file another way. That is a harness quirk, not a skill benefit.
+The deeper design (an event driven kernel with an append only, hash chained log) is in [`ide/DESIGN.md`](ide/DESIGN.md) and this diagram:
 
-With those two causes set aside, all six runs pass. On small tasks Longhaul did not change the result. In four of the five small runs the agent said it used the skill "in a reduced form": no plan lint, no debate and no watchdog, because the job was a few lines. That is what the skill's own "not for small edits" rule asks for, and it is why those runs cost about the same as the plain ones.
+<details>
+<summary>Architecture diagram</summary>
 
-### Eval 3: design
+<img src="docs/assets/architecture.svg" alt="Architecture: events from you, the operating system and the usage window are appended to a hash chained log in a deterministic kernel. The kernel picks a task, builds its context, runs a stateless model episode on the job branch and runs the check. Only a verified change is committed; anything else is restored." width="100%">
 
-The brief asked for a single file landing page for a fictional coffee roaster inventory tool, with a mockup of the app, a working pricing toggle, a working FAQ and a responsive layout ([`design_brief.md`](skills/longhaul/evals/comparison/design_brief.md)). Same brief, same answers.
+</details>
+
+### Morning summary
+
+<img src="docs/screenshots/inbox.png" alt="The Inbox. A Since you left card says 4 tasks landed and checked, 3 files changed, 2 thrown away, 4 need you. Below, a style question with three directions." width="100%">
+
+The Inbox collects what needs your decision: approvals, answers, style picks. The **Since you left** card sums up the night in one sentence and offers **Approve all checked** and **Keep, PR or throw away**.
+
+### Everything else you expect from a daily driver
 
 <table>
 <tr>
-<th width="50%">Plain prompt</th>
-<th width="50%">Longhaul</th>
+<td width="50%"><img src="docs/screenshots/preview.png" alt="The Preview showing a local habit tracker page in pick mode: click an element to quote it to Claude."></td>
+<td width="50%"><img src="docs/screenshots/team.png" alt="The Team tab: 10 agents, 3 working, 5 done, 1 waiting, 1 failed, with a card per subagent."></td>
 </tr>
 <tr>
-<td><img src="docs/evals/design-plain-1440.png" alt="Plain prompt result at 1440px"></td>
-<td><img src="docs/evals/design-longhaul-1440.png" alt="Longhaul result at 1440px"></td>
+<td><strong>Claude can use the in-app browser.</strong> Turn on the Claude switch in the Preview tab and Claude gets browser tools for that chat. Local servers open directly; any other site asks first (Allow once, Allow for this chat, Deny). Stop ends access at once. You can <strong>pick</strong> an element or <strong>annotate</strong> a screenshot and quote it in your next message.</td>
+<td><strong>Subagents you can see.</strong> The Team tab shows every subagent a chat started: who is working, waiting, done or failed, on which model, for how long and at what cost. Say something to all of them, or tag one with @.</td>
 </tr>
 <tr>
-<td><a href="docs/evals/design-plain.html">design-plain.html</a></td>
-<td><a href="docs/evals/design-longhaul.html">design-longhaul.html</a></td>
+<td><img src="docs/screenshots/session-card.png" alt="The session card: usage left for the 5 hour and 7 day windows with a forecast, the context breakdown, Smart startup and this chat's switches."></td>
+<td><img src="docs/screenshots/model-picker.png" alt="The model and effort picker: Let Longhaul choose, Haiku, Sonnet, Opus, Fable, and an effort slider from Low to Max."></td>
+</tr>
+<tr>
+<td><strong>Cost and usage vitals.</strong> Above the composer: usage left with its reset time, context used, model and effort. Open the session card for the usage windows with a forecast, the context breakdown, and this chat's switches: keep awake, notify me, auto approve safe tools, plan first.</td>
+<td><strong>Model and effort.</strong> Haiku, Sonnet, Opus and Fable, with the CLI's own effort levels (Low, Medium, High, Extra high, Max). Or let Longhaul choose.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/fork.png" alt="The Fork from here dialog on a past message."></td>
+<td><img src="docs/screenshots/smart-startup.png" alt="The Tools popover in Smart startup mode, listing servers and skills that load when called."></td>
+</tr>
+<tr>
+<td><strong>Rewind and fork.</strong> From any of your messages: rewind the conversation, put the files back as they were before it, or fork a new chat from there to try another direction.</td>
+<td><strong>Smart startup.</strong> New chats start small. Your MCP servers and skill listings load when a chat needs or calls them, so a simple question does not pay for your whole setup. Hooks, CLAUDE.md and plugins stay on.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/style.png" alt="The Style page: dimensions with confidence on the left, a typography question with three directions, and the project's vibe."></td>
+<td><img src="docs/screenshots/memory.png" alt="The Memory page: decisions and facts with where they came from, how often agents used them, and a may be out of date warning."></td>
+</tr>
+<tr>
+<td><strong>Style.</strong> A brief per project: the vibe in your words, references marked "like this" or "not this", and principles agents follow. When it is unsure it shows you directions and asks; your reason becomes a principle. Claude reads the brief in every chat of the project.</td>
+<td><strong>Memory.</strong> What your agents know about the project: decisions, facts and preferences, each with its source. An item that depends on a file is marked "may be out of date" when that file changes.</td>
 </tr>
 </table>
 
-What differed:
+Also in the box:
 
-- **Look.** The plain page is a polished cream, teal and copper site with a curved dark section and rounded cards, close to a good indie SaaS template. The Longhaul page has more of a point of view: a printed lot tag in the hero, a weekly roast strip, monospaced data captions, hard offset shadows, and tiers named after boats.
-- **Blind judging.** Two judges (Sonnet) scored both pages from screenshots with the order swapped. One preferred the Longhaul page 36 to 30, the other 34 to 33, so the order did not decide it. The second margin is one point, which is noise. The judges also marked both pages down on mobile, but that came from a screenshot capture that could not go below about 500 px. Measured in a real 375 px, 768 px and 1440 px frame, neither page scrolls sideways.
-- **Process.** Longhaul wrote an 11 unit plan, a check script (sections, working toggle, FAQ, no console errors, contrast, focus ring, no sideways scroll, with a self test), ran two debates and a separate rubric judge. The debates caught real problems: yearly prices that did not match "two months free", contradictory setup times in the copy, and a billing toggle with 1.87:1 contrast. The judge caught a broken CSS escape that printed garbage in the toggle.
-- **Cost.** The Longhaul run took about 47 minutes and 221k tokens against about 7 minutes and 150k tokens for the plain run, roughly seven times the wall time.
-- **Incident.** The Longhaul run's first test script left browser profiles in the system temp folder and filled the C drive (about 25 GB). The agent cleaned up only those folders. It also ran a `taskkill` on `node.exe` filtered by window title and could not tell whether it closed anything else. The skill should say where test scripts may put temporary files and must not kill processes by name.
+- **Accounts.** Add several Claude Code or Codex accounts and pick one per chat. When a chat hits its usage limit, **Continue on** another account.
+- **Dictation.** Talk instead of typing. Speech to text runs on your computer.
+- **Right panel per chat:** Job, Changes (with Undo this change per file), Explorer, Terminal, Preview, Team.
+- **Search across chats**, a command palette (Ctrl+K), PR and CI status for the job branch, and a short first run tour.
 
-### What this tells us
+---
 
-- **Correctness work:** no measurable gain from Longhaul on these tasks, and no loss. It did not catch the one hidden mistake that the plain prompt also missed.
-- **Design:** a small, repeatable preference for the Longhaul output, bought with about seven times the time. The two judges agree on direction but one margin is a single point, and one design is a single sample.
-- **Honesty:** on traps the skill behaved well, but so did the plain prompt, because the task text already named the trap.
-- **Still unknown:** whether the plan, debate and watchdog machinery pays off on a multi hour build, which is what the skill is for. This comparison did not test it.
+## Download
 
-### Not controlled
+Get the latest build from **[GitHub Releases](https://github.com/harshil12345000/longhaul/releases/latest)**.
 
-- One run per arm and task. The skill's own `evals.md` asks for three runs and pass^3.
-- The global instructions and hooks on this machine applied to both arms.
-- Subagents cannot run the outside watchdog or real hooks, and they were told not to install them.
-- The design judges saw downscaled screenshots, and the Longhaul page changed slightly (the toggle glyph fix) after the judges looked at it.
-- Instances 10051 and 10356 were chosen by hand for being quick to set up on Windows. A third instance (10081) failed to set up and was dropped.
+| System | File |
+|---|---|
+| Windows 10 and 11 (x64) | `Longhaul_<version>_x64-setup.exe` or `Longhaul_<version>_x64_en-US.msi` |
+| macOS, Apple silicon | `Longhaul_<version>_aarch64.dmg` |
+| macOS, Intel | `Longhaul_<version>_x64.dmg` |
 
-## What is not verified
+You also need **Claude Code** (and, if you want it, **Codex**) installed and signed in. Longhaul finds them on its own.
 
-Be honest with yourself about these before you trust a real overnight run:
+### The apps are not signed yet
 
-- No full overnight run with real agents has been done yet. Do a short supervised run first.
-- Agent team mode is experimental in Claude Code. The debate falls back to relay mode when teams are off.
-- The Windows watchdog was tested against a fake `claude`, not a registered scheduled task. Sleep and lid close behaviour is untested.
-- The macOS launchd agent and `caffeinate` keep awake have unit tests for the generated file and the decisions, but were written on Windows and not run on a real Mac. Whether a launchd agent finds your Claude login is unknown. Do the test plan in `references/watchdog.md` first.
-- The Claude Code hook and permission settings are written from the docs and not tested in every mode.
-- Plugin hooks from other tools can conflict with the stop gate. The skill says which hook points it owns.
+The builds are not code signed, so your system will warn you the first time.
 
-## Ideas it borrows
+**Windows.** SmartScreen says "Windows protected your PC". Click **More info**, then **Run anyway**.
 
-Longhaul is original code and prose, built after studying these projects. No code is copied.
+**macOS.** Gatekeeper says the app "cannot be opened" or "is damaged". Either:
 
-- [gstack](https://github.com/garrytan/gstack): office hours style questioning and sorting decisions into mechanical, taste and needs a human.
-- [diagram-design](https://github.com/cathrynlavery/diagram-design): the complexity budget and rules used for the diagrams.
-- [impeccable](https://github.com/pbakaus/impeccable) and [taste-skill](https://github.com/Leonxlnx/taste-skill): a rule based detector, critique rounds, and dealing a design direction instead of defaulting to the average.
-- [marketingskills](https://github.com/coreyhaines31/marketingskills): the shared product context file for marketing work.
-- [open-design](https://github.com/nexu-io/open-design): the idea of a scored design jury and a design system as files.
-- [paperclip](https://github.com/paperclipai/paperclip): an optional dashboard, fed by a one way mirror.
-- [ponytail](https://github.com/DietrichGebert/ponytail): the "does it need to exist" ladder for code.
-- Anthropic's engineering posts on long running agent harnesses: state on disk, one writable pass flag, an evaluator the builder cannot edit.
+- On macOS 14 and earlier: in Finder, **right click** (or Control click) Longhaul in Applications, choose **Open**, then **Open** again. On macOS 15 and later: try to open the app once, then go to **System Settings, Privacy and Security** and click **Open Anyway**. If macOS says the app "is damaged", use the Terminal command below.
+- Or, in Terminal:
 
-These tools are optional. Longhaul asks before installing any of them and works without them.
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/Longhaul.app
+  ```
 
-## License
+Only do this for a build you downloaded from this repository's Releases page.
+
+---
+
+## Build from source
+
+Prerequisites:
+
+- **Node 22** and **pnpm 9 or newer**
+- **Rust 1.93 or newer** (stable; the workspace uses edition 2024)
+- The [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your system: on Windows, the Microsoft C++ Build Tools and WebView2 (built into Windows 11); on macOS, the Xcode Command Line Tools
+- Claude Code installed, to use the app for real
+
+```bash
+git clone https://github.com/harshil12345000/longhaul.git
+cd longhaul/ide/app
+pnpm install
+pnpm tauri dev      # run the app in development
+pnpm tauri build    # build installers into ide/target/release/bundle/
+```
+
+To try the interface without building Rust, run `pnpm dev` and open http://127.0.0.1:1420 in a browser. In a plain browser the app runs its demo on made up data and calls no model.
+
+Checks: `pnpm check` (types), `cargo test --workspace` from `ide/` (kernel and backend).
+
+---
+
+## How it differs from plain Claude Code
+
+Claude Code already plans, keeps a task list, runs tests and checkpoints edits. Longhaul does not replace it: every agent in Longhaul **is** Claude Code (or Codex), on your own subscription.
+
+The difference is one rule. **In a checked job, the model does not decide when a task is done.** A check that was written and proven failing before the work began decides, and Longhaul runs it, not the model. A pass is committed; a fail is rolled back, including edits made through the shell. You get a receipt for every task.
+
+Where that adds nothing, on small and clear tasks, a plain Claude Code session is faster, cheaper and, in our first small test (three tasks), more correct. Longhaul's sizing rule keeps those as plain chats.
+
+---
+
+## What is real today
+
+Longhaul is young. This table says what works, what is still being proven, and what you only see in the demo.
+
+| Part | Status | Notes |
+|---|---|---|
+| Chat with Claude Code and Codex: tools, diffs, rewind and fork, accounts, dictation, model and effort, Smart startup | **Real** | Used daily on Windows. |
+| In-app browser that Claude can drive, pick and annotate | **Real, new** | Tested once, in a development build, with a real Claude Code call. |
+| The Longhaul skill (`/longhaul`) | **Real, early** | Over 100 script tests pass. No full overnight run with real agents yet. |
+| Checked jobs (the kernel) | **Experimental** | Real runs so far are tiny: the first live job had two tasks and finished in under a minute. A multi hour unattended job has not been run. |
+| Checked jobs versus a plain prompt | **Not better yet on small tasks** | In a small head to head on three tasks (two runs each), a plain `claude -p` passed more hidden tests (58 of 62 against 41 of 62) at about a quarter of the cost. Several causes have been fixed since. Details: [`docs/evidence/pilot-benchmark.md`](docs/evidence/pilot-benchmark.md). A larger benchmark kit is in `ide/bench/`; its results will be published here. |
+| Style and Memory | **Built, not measured** | They reach the agent's context. Whether they improve results is not measured. |
+| Inbox, Team counts, trust numbers in the screenshots | **Demo data** | The screenshots show the built-in demo. Your own app shows your own work. |
+| Windows build | **Built** | Built and run locally. |
+| macOS build | **Unverified** | Not built or run yet. The release workflow will build it on GitHub's macOS runners at the first tagged release; nobody has run it on a Mac. |
+| Code signing | **Not yet** | See [Download](#download). |
+| Edits during a task | **Known gap** | While a builder works, do not edit files in the same project. Longhaul checks for outside changes only before a task starts, so an edit made during a task can be committed with it or restored away. |
+| Ignored files | **Known gap** | A file that Git ignores is not part of a task's recorded change, so a check that relies on one is not proven by the commit. |
+
+---
+
+## Roadmap
+
+1. **Measure.** Run the benchmark kit: small and medium tasks plus three long jobs, three arms (plain prompt, the skill, the kernel), same model and budget, graded blind. Publish the numbers either way.
+2. **One long real job.** At least one unattended job of several hours on a real repository, with a restore and a pause in it.
+3. **Design work.** A screenshot critique loop for UI tasks, tested against Claude Code with a design skill, judged by people.
+4. **Mac.** Run the macOS build on real hardware; sign and notarize the apps.
+5. **Linux.** A Linux build once Windows and macOS are solid.
+
+---
+
+## Security and privacy
+
+- **Local first.** Your code, chats, jobs, Memory and Style stay on your computer, in the app's data folder and your repo.
+- **No telemetry.** The app sends no analytics and no usage data. It talks to the internet only through the agents you run (Claude Code, Codex) and the features you turn on.
+- **Network features you control:** dictation downloads its small speech model once from Hugging Face, then runs offline; the optional phone ping posts a short message (never code) to a webhook you enter.
+- **Accounts are never stored by the app.** Each account is its own Claude Code or Codex sign in folder, managed by that CLI. For an API provider, you give the name of an environment variable, never the key.
+- **The in-app browser is opt in per chat.** Claude gets the browser only after you turn on the switch in that chat, sites other than local servers are asked about first, and Stop ends access at once.
+- **Jobs are fenced.** A job works on its own branch, stops any task that opens a `.env` or secret file and throws its change away, and never pushes, merges or deploys.
+
+Found a security problem? Please open a private security advisory on GitHub instead of a public issue.
+
+---
+
+## Repository layout
+
+```
+skills/longhaul/   the Claude Code skill (SKILL.md, references, scripts, templates, evals)
+ide/               the desktop app: Rust crates (core, kernel, store, safety, provider, logic, taste, cli), app/ (Svelte UI, Tauri shell), bench/
+website/           the project website (static, no build step)
+docs/              screenshots, diagrams, skill evaluation pages
+```
+
+## License and credits
 
 MIT. See [LICENSE](LICENSE).
+
+Built on [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Tauri](https://tauri.app), [Svelte](https://svelte.dev), [CodeMirror](https://codemirror.net), [xterm.js](https://xtermjs.org) and the [Moonshine](https://github.com/usefulsensors/moonshine) speech model. Fonts: Instrument Sans and Commit Mono (SIL Open Font License). The skill borrows ideas, not code, from projects listed in [`skills/longhaul/README.md`](skills/longhaul/README.md#ideas-it-borrows).
+
+Longhaul is an independent project. It is not made by or affiliated with Anthropic or OpenAI.

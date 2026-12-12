@@ -1,0 +1,61 @@
+{
+  "testids": [
+    "thread-list",
+    "steering-log",
+    "thread-detail",
+    "team-explainer",
+    "team-say"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "expect": {
+        "testid": "ask-card",
+        "after": 3000
+      }
+    },
+    {
+      "eval": "(async () => { for (let i = 0; i < 360; i++) { if (document.querySelector('[data-testid=steering-log] li.rejected')) return; await new Promise((r) => setTimeout(r, 250)); } throw new Error('no course correction that was not applied within 90 s'); })()"
+    },
+    {
+      "click": "li.rejected [data-testid=steer-row] >> nth=-1"
+    },
+    {
+      "expect": {
+        "testid": "steering-log",
+        "text": "Why Longhaul said no",
+        "after": 200
+      }
+    },
+    {
+      "click": "[data-testid=agent-row] >> nth=2"
+    },
+    {
+      "expect": {
+        "testid": "thread-detail",
+        "text": "Refuted"
+      }
+    },
+    {
+      "click": "[data-testid=agent-all]"
+    },
+    {
+      "click": "[data-testid=ask-option] >> nth=0"
+    },
+    {
+      "expect": {
+        "testid": "ask-card",
+        "visible": false,
+        "after": 600
+      }
+    },
+    {
+      "expect": {
+        "testid": "thread-detail",
+        "text": "Days"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "testids": [
+    "titlebar",
+    "rail",
+    "statusbar",
+    "main",
+    "welcome-hero",
+    "provider-status",
+    "tonight-strip",
+    "home-long-horizon",
+    "welcome-headline"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "expect": {
+        "testid": "tonight-job",
+        "after": 900
+      }
+    },
+    {
+      "expect": {
+        "testid": "welcome-loading",
+        "count": 0
+      }
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"rail\"] button",
+        "count": 7
+      }
+    },
+    {
+      "press": "Control+k"
+    },
+    {
+      "expect": {
+        "testid": "command-palette"
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=\"palette-input\"]",
+        "text": "show activity"
+      }
+    },
+    {
+      "expect": {
+        "testid": "palette-item",
+        "text": "Show activity"
+      }
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "expect": {
+        "testid": "command-palette",
+        "visible": false
+      }
+    },
+    {
+      "expect": {
+        "testid": "dock"
+      }
+    },
+    {
+      "press": "Control+/"
+    },
+    {
+      "expect": {
+        "testid": "shortcut-sheet",
+        "text": "Show or hide the dock"
+      }
+    },
+    {
+      "press": "Escape"
+    },
+    {
+      "expect": {
+        "testid": "shortcut-sheet",
+        "visible": false
+      }
+    },
+    {
+      "press": "Control+b"
+    },
+    {
+      "expect": {
+        "testid": "sidebar",
+        "visible": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "testids": ["review-queue", "review-card", "morning-digest", "trust-ledger"],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    { "wait": 1200 },
+    { "expect": { "sel": "[data-testid=\"review-card\"][data-card=\"C-102\"]" } },
+    { "expect": { "testid": "morning-digest", "text": "Since you left" } },
+    { "press": "1" },
+    { "expect": { "sel": "[data-testid=\"review-card\"][data-card=\"C-104\"]" } },
+    { "expect": { "testid": "queue-row", "count": 6, "after": 900 } },
+    { "press": "2" },
+    { "expect": { "testid": "queue-row", "count": 5, "after": 900 } },
+    { "expect": { "sel": "[data-testid=\"review-card\"][data-card=\"C-105\"]" } },
+    { "click": "[data-testid=\"review-neither\"]" },
+    { "expect": { "testid": "review-reason" } },
+    { "type": { "sel": "[data-testid=\"review-reason\"]", "text": "Use the format of the country the user is in" } },
+    { "press": "Enter" },
+    { "expect": { "testid": "queue-row", "count": 4, "after": 900 } },
+    { "click": "[data-testid=\"digest-approve-all\"]" },
+    { "expect": { "testid": "queue-row", "count": 1, "after": 1200 } },
+    { "click": "[data-testid=\"trust-ledger\"] summary" },
+    { "expect": { "testid": "trust-ledger", "text": "held up" } },
+    { "click": "[data-testid=\"digest-keep\"]" },
+    { "expect": { "testid": "end-bar", "after": 600 } },
+    { "press": "Escape" },
+    { "expect": { "testid": "review-card" } }
+  ]
+}

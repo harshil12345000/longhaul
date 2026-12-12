@@ -1,0 +1,366 @@
+[
+ {
+  "wait": 1200
+ },
+ {
+  "click": "[data-testid=\"chat-new\"]",
+  "settle": 400
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"true\"]",
+   "text": "Long-horizon"
+  }
+ },
+ {
+  "expect": {
+   "testid": "lh-hint",
+   "text": "Long-horizon is on: working on Auto. Pick Ask first to approve each step."
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"composer-permission\"] [data-mode=\"auto\"][aria-checked=\"true\"]"
+  }
+ },
+ {
+  "click": "[data-testid=\"lh-toggle\"]",
+  "settle": 200
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"false\"]"
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"composer-permission\"] [data-mode=\"auto\"][aria-checked=\"true\"]"
+  }
+ },
+ {
+  "click": "[data-testid=\"composer-permission\"] [data-mode=\"default\"]",
+  "settle": 150
+ },
+ {
+  "click": "[data-testid=\"composer-permission\"] [data-mode=\"auto\"]",
+  "settle": 150
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"false\"]"
+  }
+ },
+ {
+  "click": "[data-testid=\"composer-permission\"] [data-mode=\"default\"]",
+  "settle": 150
+ },
+ {
+  "click": "[data-testid=\"lh-toggle\"]",
+  "settle": 200
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"true\"]"
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"composer-permission\"] [data-mode=\"auto\"][aria-checked=\"true\"]"
+  }
+ },
+ {
+  "click": "[data-testid=\"composer-permission\"] [data-mode=\"plan\"]",
+  "settle": 200
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][aria-checked=\"true\"]"
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"composer-permission\"] [data-mode=\"plan\"][aria-checked=\"true\"]"
+  }
+ },
+ {
+  "expect": {
+   "testid": "lh-hint",
+   "text": "plans first"
+  }
+ },
+ {
+  "type": {
+   "sel": "[data-testid=\"composer-input\"]",
+   "text": "Send the reminder once a day"
+  }
+ },
+ {
+  "press": "Enter"
+ },
+ {
+  "expect": {
+   "testid": "job-bar",
+   "visible": false
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-card\"][data-stage=\"proposal\"]",
+   "after": 7000
+  }
+ },
+ {
+  "expect": {
+   "testid": "job-bar",
+   "visible": false
+  }
+ },
+ {
+  "expect": {
+   "testid": "plan-size",
+   "text": "change:"
+  }
+ },
+ {
+  "expect": {
+   "testid": "plan-just-do-it"
+  }
+ },
+ {
+  "click": "[data-testid=\"plan-away\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-away\"][aria-checked=\"true\"]",
+   "after": 200
+  }
+ },
+ {
+  "click": "[data-testid=\"plan-run-job\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-card\"][data-stage=\"review\"]",
+   "after": 2500
+  }
+ },
+ {
+  "expect": {
+   "testid": "plan-checks-lead",
+   "text": "Done means these checks pass. Longhaul runs each one on your current code first to prove it fails."
+  }
+ },
+ {
+  "expect": {
+   "testid": "check-proof",
+   "text": "Not run yet",
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-approve\"][disabled]"
+  }
+ },
+ {
+  "expect": {
+   "testid": "safety-card"
+  }
+ },
+ {
+  "click": "[data-testid=\"plan-test-checks\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-task\"][data-state=\"fails_now\"]",
+   "text": "Fails now, as it should",
+   "after": 1500
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-approve\"]:not([disabled])",
+   "after": 2500
+  }
+ },
+ {
+  "expect": {
+   "testid": "job-bar",
+   "text": "Plan to approve"
+  }
+ },
+ {
+  "click": "[data-testid=\"plan-task\"] button[aria-expanded]"
+ },
+ {
+  "expect": {
+   "testid": "plan-proof",
+   "text": "FAIL",
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"plan-approve\"]"
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"plan-card\"][data-stage=\"approved\"]",
+   "after": 1200
+  }
+ },
+ {
+  "expect": {
+   "testid": "job-bar",
+   "text": "Job:",
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "testid": "lh-header"
+  }
+ },
+ {
+  "expect": {
+   "testid": "lh-hint",
+   "text": "only writer"
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"lh-toggle\"][disabled]"
+  }
+ },
+ {
+  "click": "[data-testid=\"job-pause\"]"
+ },
+ {
+  "expect": {
+   "testid": "job-pause",
+   "text": "Resume",
+   "after": 400
+  }
+ },
+ {
+  "click": "[data-testid=\"job-pause\"]"
+ },
+ {
+  "expect": {
+   "testid": "job-pause",
+   "text": "Pause",
+   "after": 400
+  }
+ },
+ {
+  "type": {
+   "sel": "[data-testid=\"composer-input\"]",
+   "text": "Keep the old API and add a wrapper"
+  }
+ },
+ {
+  "press": "Control+Enter"
+ },
+ {
+  "expect": {
+   "testid": "steer-card",
+   "text": "Keep the old API",
+   "after": 500
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"milestone-card\"][data-kind=\"kept\"]",
+   "after": 4000
+  }
+ },
+ {
+  "expect": {
+   "testid": "milestone-facts",
+   "text": "Check passed"
+  }
+ },
+ {
+  "click": "[data-testid=\"milestone-prove\"]"
+ },
+ {
+  "expect": {
+   "testid": "milestone-proof",
+   "text": "passed",
+   "after": 300
+  }
+ },
+ {
+  "expect": {
+   "testid": "needs-card",
+   "after": 3500
+  }
+ },
+ {
+  "click": "[data-testid=\"needs-answer\"]"
+ },
+ {
+  "expect": {
+   "testid": "needs-card",
+   "visible": false,
+   "after": 1200
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"milestone-card\"][data-kind=\"thrown\"]",
+   "after": 4000
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"milestone-card\"][data-kind=\"thrown\"] [data-testid=\"milestone-facts\"]",
+   "text": "Check failed"
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"job-bar\"] [data-testid=\"false-done\"]",
+   "text": "1 false done caught",
+   "after": 2000
+  }
+ },
+ {
+  "expect": {
+   "testid": "morning-card",
+   "after": 12000
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"morning-card\"] [data-testid=\"false-done\"]",
+   "text": "1 false done caught"
+  }
+ },
+ {
+  "expect": {
+   "testid": "morning-sentence",
+   "text": "Done and checked"
+  }
+ },
+ {
+  "expect": {
+   "testid": "morning-keep"
+  }
+ },
+ {
+  "expect": {
+   "testid": "job-bar",
+   "text": "done and checked",
+   "after": 300
+  }
+ },
+ {
+  "click": "[data-testid=\"job-open\"]"
+ },
+ {
+  "expect": {
+   "testid": "right-panel",
+   "after": 500
+  }
+ }
+]

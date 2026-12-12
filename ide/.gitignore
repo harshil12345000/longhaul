@@ -1,0 +1,13 @@
+target/
+node_modules/
+dist/
+*.log
+.DS_Store
+bindings/
+dist-*/
+reports/shots/
+reports/e2e/
+.live/
+# Speech models are downloaded at runtime into the app data folder, never kept in the repo
+*.onnx
+voice-models/

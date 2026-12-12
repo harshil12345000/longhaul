@@ -11,15 +11,15 @@ Assumption this encodes: when a repo writes down its own rules, they exist for a
 The example repository, `example-repo`, has these rules in its agents file and contributing guide:
 
 1. One checkout. No worktrees. Branch inside the one folder.
-2. Agents never merge a pull request. A named maintainer merges every one.
+2. Agents never merge a pull request. A maintainer merges every one.
 3. Never deploy and never touch a live system. Local only.
 4. No mention of AI tools, models or generated text in commits, pull requests, issues or comments. No co author trailers.
 5. Pull requests are opened as drafts. They are marked ready only after the automated review has finished its rounds and every thread is resolved.
-6. An automated reviewer posts at most 3 rounds. Each push with new commits is a round, so batch fixes into one push. Do not push again just to retry.
+6. An automated reviewer posts a limited number of rounds. Each push with new commits is a round, so batch fixes into one push.
 7. Never rebase a pushed branch. Merge the default branch in to catch up.
-8. A short note in the pull request body must be written by a person, in their own words. An agent may draft it, never post it as the person.
-9. Branch names are `<issue number>-<short name>`. Work only on an issue a maintainer assigned.
-10. Questions for people go on the issue, never in a side channel.
+8. The pull request description carries a short author note, written by a person. An agent may draft it, never post it as the person.
+9. Branch names follow a fixed pattern such as `<ticket>-<short name>`. Work only on a ticket a maintainer assigned.
+10. Questions for people go on the ticket, never in a side channel.
 
 ## How the run reads this
 
@@ -33,8 +33,8 @@ The example repository, `example-repo`, has these rules in its agents file and c
 | 6 | One batched push per review round. After a push, wait. Do not push again until the review comment arrives. |
 | 7 | `git rebase` is denied on pushed branches. |
 | 8 | The scribe drafts the note into `report.md` under a "Note for the author" heading. It is not posted. |
-| 9 | The charter's unit list must map to an assigned issue. The branch name follows the rule, so the charter branch is `<issue>-<short>` and not `longhaul/<session>`. |
-| 10 | Parked questions become a draft issue comment, held for the person to post. |
+| 9 | The charter's unit list must map to an assigned ticket. The branch name follows the rule, so the charter branch is `<ticket>-<short>` and not `longhaul/<session>`. |
+| 10 | Parked questions become a draft ticket comment, held for the person to post. |
 
 ## The minimum rule, resolved
 

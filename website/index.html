@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longhaul: built for long-horizon agents</title>
+<meta name="description" content="Longhaul plans first, works while you are away, and only keeps work that passed a check it could not edit. A desktop app for Windows and macOS, and a Claude Code skill.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Longhaul: built for long-horizon agents">
+<meta property="og:description" content="Plans first, works while you are away, and only keeps work that passed a check it could not edit.">
+<meta property="og:url" content="https://harshil12345000.github.io/longhaul/">
+<meta property="og:image" content="https://harshil12345000.github.io/longhaul/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Longhaul: built for long-horizon agents, next to a screenshot of the app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://harshil12345000.github.io/longhaul/img/og.png">
+<link rel="canonical" href="https://harshil12345000.github.io/longhaul/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="statusbar" role="note" aria-label="Release">
+  <div class="rail-in">
+    <span><b class="dot" aria-hidden="true"></b>v0.1</span>
+    <span>Windows</span>
+    <span>macOS</span>
+    <span class="hide-s">MIT</span>
+    <span class="hide-s">runs on your own Claude Code</span>
+    <a class="push" href="https://github.com/harshil12345000/longhaul/releases">releases &#8599;</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="rail-in top-in">
+    <a class="brand" href="#" aria-label="Longhaul, home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 4.4 12 1 17.37 6.63 19.78 4.22 19.6 12 23 12 17.37 17.37 19.78 19.78 12 19.6 12 23 6.63 17.37 4.22 19.78 4.4 12 1 12 6.63 6.63 4.22 4.22Z M12 9.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2Z"/><path class="tooth" d="M12 1 17.37 6.63 12 4.4Z"/></svg>
+      <span>longhaul</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">how it works</a></li>
+        <li><a href="#features">app</a></li>
+        <li><a href="#skill">skill</a></li>
+        <li><a href="#status">status</a></li>
+        <li><a href="#faq">faq</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid btn-small" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero frame">
+  <div class="rail-in">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="label"><span class="br">[</span> long-horizon <span class="sep">/</span> checked jobs <span class="br">]</span></p>
+        <h1>Built for long&#8209;horizon agents.</h1>
+        <p class="lede">Longhaul plans first, works while you are away, and only keeps work that passed a check it could not edit.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#download">Download for Windows (macOS untested)</a>
+          <a class="btn" href="https://github.com/harshil12345000/longhaul">View on GitHub</a>
+        </div>
+        <p class="keys"><kbd>Ctrl</kbd><kbd>Enter</kbd> steer a job <span class="sep">·</span> <kbd>Ctrl</kbd><kbd>K</kbd> everything else</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M12 4.4 12 1 17.37 6.63 19.78 4.22 19.6 12 23 12 17.37 17.37 19.78 19.78 12 19.6 12 23 6.63 17.37 4.22 19.78 4.4 12 1 12 6.63 6.63 4.22 4.22Z"/><circle class="draw" pathLength="1" cx="12" cy="12" r="2.6"/><path class="tooth" d="M12 1 17.37 6.63 12 4.4Z"/></svg>
+        <span class="coord tl">00:00</span><span class="coord br2">passed &#10003;</span>
+      </div>
+    </div>
+
+    <figure class="shot hero-shot">
+      <figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / chat / plan for a checked job</span><span class="push">demo data</span></figcaption>
+      <img src="img/chat-plan.webp" width="1600" height="1000" fetchpriority="high" alt="The Longhaul app. A chat with Long-horizon on shows a plan for a checked job: three checks, each marked Fails now, as it should, and an Approve and start button.">
+    </figure>
+  </div>
+</section>
+
+<section id="how" class="section frame">
+  <div class="rail-in">
+    <p class="label num"><span class="tick" aria-hidden="true"></span><span class="br">[</span> <b>01</b> / 06 <span class="br">]</span> <span class="sep">·</span> how it works</p>
+    <h2>Three steps, and one rule about done.</h2>
+    <ol class="steps">
+      <li class="reveal">
+        <span class="step-n">01</span>
+        <h3>Plan with checks</h3>
+        <p>Describe the goal in a chat. Claude plans first, and every task gets a check, usually a command; soft work waits for your review. <em>Test the checks</em> runs each command on your current code. It must fail now, or it proves nothing.</p>
+      </li>
+      <li class="reveal">
+        <span class="step-n">02</span>
+        <h3>Work while you are away</h3>
+        <p>Approve and leave. Each task runs in a fresh context, on the job's own branch. Questions only you can answer wait in the Inbox, and the other tasks go on.</p>
+      </li>
+      <li class="reveal">
+        <span class="step-n">03</span>
+        <h3>Keep only what passed</h3>
+        <p>Longhaul runs the check itself. A pass becomes one commit on the job's own branch. A fail is rolled back to the last good step and retried with the reason. Nothing is merged or pushed for you.</p>
+      </li>
+    </ol>
+
+    <div class="ledger reveal" aria-labelledby="ledger-title">
+      <div class="ledger-head"><span id="ledger-title">ledger · first live job · 2 tasks · 34 records · $0.0038</span><span class="push">longhaul verify-ledger: ledger ok, 34 records</span></div>
+      <ol class="ledger-lines">
+        <li><time>+0.0s</time><span class="ev">run_created</span><span>branch longhaul/rc30a3a25, main untouched</span></li>
+        <li><time>+2.4s</time><span class="ev">plan_admitted</span><span>2 checks, both red on the base commit, check files pinned</span></li>
+        <li><time>+2.4s</time><span class="ev">plan_approved</span><span>by you</span></li>
+        <li><time>+18.8s</time><span class="ev">episode_ended</span><span>builder says done (claim recorded, not trusted)</span></li>
+        <li><time>+18.9s</time><span class="ev">check</span><span>check-a exit 0</span></li>
+        <li class="kept"><time>+19.2s</time><span class="ev">kept</span><span>commit c5e75698 · greet.js</span></li>
+        <li><time>+34.2s</time><span class="ev">check</span><span>check-b exit 0, check-a re-run exit 0</span></li>
+        <li class="kept"><time>+34.7s</time><span class="ev">kept</span><span>commit b83aad2c · slug.js</span></li>
+        <li class="end"><time>+34.7s</time><span class="ev">run_finished</span><span>2 of 2 done and checked</span></li>
+      </ol>
+      <p class="ledger-foot">A real run, kept short on purpose. Nothing was <span class="thrown">thrown away</span> in it: rollback is covered by the kernel's tests, not yet by a live job.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote frame">
+  <div class="rail-in">
+    <blockquote class="reveal">
+      <p>In a checked job, the agent's "done" is only a claim. <span class="hl">Longhaul keeps only work that passed a check the agent could not edit.</span></p>
+    </blockquote>
+  </div>
+</section>
+
+<section id="features" class="section frame">
+  <div class="rail-in">
+    <p class="label num"><span class="tick" aria-hidden="true"></span><span class="br">[</span> <b>02</b> / 06 <span class="br">]</span> <span class="sep">·</span> the desktop app</p>
+    <h2>A complete chat client that keeps going after you leave.</h2>
+    <p class="intro">Every agent in Longhaul is Claude Code or Codex, on your own account. Small work stays a normal chat. Big work becomes a checked job.</p>
+
+    <div class="features">
+      <article class="feature reveal">
+        <div class="copy">
+          <p class="flabel">02.1 · long-horizon</p>
+          <h3>Long-horizon is on by default</h3>
+          <p>New chats plan first. The plan card offers <strong>Just do it</strong>, which builds it now like plain Claude Code, or <strong>Run as a checked job</strong>. Bigger work gets the job first; small work stays a chat, because that is faster.</p>
+          <ul class="ticks">
+            <li>Test the checks before you approve</li>
+            <li>The worst case up front: steps, usage, hours</li>
+            <li>Runs on its own branch, never on yours</li>
+          </ul>
+        </div>
+        <figure class="shot"><figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / job</span></figcaption>
+          <img src="img/job-expanded.webp" width="1215" height="1107" loading="lazy" decoding="async" alt="An expanded job: seven tasks with their checks and states, a budget of 4 of 40 steps, and usage left."></figure>
+      </article>
+
+      <article class="feature flip reveal">
+        <div class="copy">
+          <p class="flabel">02.2 · proof</p>
+          <h3>Prove it, for every task</h3>
+          <p>The Job tab sits beside the chat. Each task shows its check and its state. Prove it opens the receipt: the check failing on the starting code, then passing after the work. The timeline says what was kept, what was thrown away, and why.</p>
+          <ul class="ticks">
+            <li><kbd>Ctrl</kbd><kbd>Enter</kbd> steers, or pause</li>
+            <li><kbd>Enter</kbd> asks a side question while it works</li>
+            <li>Your repo's own tests run as a regression check</li>
+          </ul>
+        </div>
+        <figure class="shot"><figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / chat / job tab</span></figcaption>
+          <img src="img/job-tab.webp" width="833" height="801" loading="lazy" decoding="async" alt="The Job tab with a proof open: Failed on the starting code, as a real check must, then Passes in 2 seconds."></figure>
+      </article>
+
+      <article class="feature reveal">
+        <div class="copy">
+          <p class="flabel">02.3 · inbox</p>
+          <h3>A morning summary you can read in minutes</h3>
+          <p>The Inbox holds what needs your decision: approvals, answers, style picks. Since you left sums up the night in one sentence. Approve everything that was checked, then keep the branch, open a PR, or throw it away.</p>
+        </div>
+        <figure class="shot"><figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / inbox</span></figcaption>
+          <img src="img/inbox.webp" width="1600" height="747" loading="lazy" decoding="async" alt="The Inbox. Since you left: 4 tasks landed and checked, 3 files changed, 2 thrown away, 4 need you. Below, a style question waiting for a pick."></figure>
+      </article>
+
+      <article class="feature flip reveal">
+        <div class="copy">
+          <p class="flabel">02.4 · browser</p>
+          <h3>Claude can use the browser, with your permission</h3>
+          <p>Turn on the Claude switch in the Preview tab and Claude gets browser tools for that chat. Local servers open directly. Any other site asks first, and Stop ends access at once. Pick an element (<kbd>P</kbd>) or annotate a screenshot (<kbd>A</kbd>) to quote it in your next message.</p>
+        </div>
+        <figure class="shot"><figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / chat / preview</span></figcaption>
+          <img src="img/preview.webp" width="1600" height="954" loading="lazy" decoding="async" alt="The Preview showing a local habit tracker page in pick mode: click an element to quote it to Claude."></figure>
+      </article>
+
+      <article class="feature reveal">
+        <div class="copy">
+          <p class="flabel">02.5 · team</p>
+          <h3>Subagents you can actually see</h3>
+          <p>The Team tab shows every subagent a chat started: working, waiting, done or failed, on which model, for how long, at what cost. Message all of them, or tag one with @.</p>
+        </div>
+        <figure class="shot"><figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / chat / team</span></figcaption>
+          <img src="img/team.webp" width="833" height="684" loading="lazy" decoding="async" alt="The Team tab: 10 agents, 3 working, 5 done, 1 waiting, 1 failed, with a card for each active subagent and its model."></figure>
+      </article>
+
+      <article class="feature flip reveal">
+        <div class="copy">
+          <p class="flabel">02.6 · vitals</p>
+          <h3>Usage and context, always in view</h3>
+          <p>Above the composer: usage left with its reset time, context used, model and effort. The session card adds the usage windows with a forecast, the context breakdown and this chat's switches: keep awake, notify me, auto approve safe tools, plan first.</p>
+        </div>
+        <figure class="shot"><figcaption class="shot-bar"><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span class="path">longhaul / chat / session</span></figcaption>
+          <img src="img/session-card.webp" width="1445" height="819" loading="lazy" decoding="async" alt="The session card: 5 hour and 7 day usage with a forecast, a context bar split into system, messages, tools and files, and switches for this chat."></figure>
+      </article>
+    </div>
+
+    <ul class="grid">
+      <li class="reveal">
+        <img src="img/model-picker-crop.webp" width="960" height="600" loading="lazy" decoding="async" alt="The model picker with Haiku, Sonnet, Opus and Fable and an effort slider from Low to Max.">
+        <h3><span class="gi">A</span> Model and effort</h3>
+        <p>Haiku, Sonnet, Opus and Fable, with the CLI's own effort levels. Or let Longhaul choose.</p>
+      </li>
+      <li class="reveal">
+        <img src="img/fork-crop.webp" width="960" height="600" loading="lazy" decoding="async" alt="A Fork from here dialog on an earlier message.">
+        <h3><span class="gi">B</span> Rewind and fork</h3>
+        <p>From any message: rewind the chat, put the files back, or fork a new chat to try another way.</p>
+      </li>
+      <li class="reveal">
+        <img src="img/smart-startup-crop.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Tools popover in Smart startup mode listing servers and skills that load when called.">
+        <h3><span class="gi">C</span> Smart startup</h3>
+        <p>Chats start small. MCP servers and skill listings load when a chat needs or calls them.</p>
+      </li>
+      <li class="reveal">
+        <img src="img/style-crop.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Style page with a question showing three directions for a page.">
+        <h3><span class="gi">D</span> Style</h3>
+        <p>A brief per project: the vibe, references and principles. When unsure it shows directions and asks.</p>
+      </li>
+      <li class="reveal">
+        <img src="img/memory-crop.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Memory page listing decisions and facts with their sources and a may be out of date warning.">
+        <h3><span class="gi">E</span> Memory</h3>
+        <p>Decisions and facts with their sources. Marked out of date when the file behind them changes.</p>
+      </li>
+      <li class="reveal">
+        <img src="img/accounts-crop.webp" width="960" height="600" loading="lazy" decoding="async" alt="The account menu with three Claude accounts, one not signed in.">
+        <h3><span class="gi">F</span> Accounts and dictation</h3>
+        <p>Several Claude or Codex accounts, one per chat. Continue on another when one hits its limit. Speech to text runs locally.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="download" class="section frame">
+  <div class="rail-in">
+    <p class="label num"><span class="tick" aria-hidden="true"></span><span class="br">[</span> <b>03</b> / 06 <span class="br">]</span> <span class="sep">·</span> download</p>
+    <h2>Windows and macOS.</h2>
+    <p class="intro">You also need Claude Code installed and signed in. Codex is optional. Longhaul finds both on its own.</p>
+    <div class="cards">
+      <article class="card" data-os="windows">
+        <p class="flabel">win · x64</p>
+        <h3>Windows</h3>
+        <p class="meta">Windows 10 and 11 · .exe or .msi</p>
+        <a class="btn btn-solid" href="https://github.com/harshil12345000/longhaul/releases/latest">Get it from Releases</a>
+        <details>
+          <summary>Opening an unsigned app</summary>
+          <p>The app is not code signed yet. If SmartScreen says <em>Windows protected your PC</em>, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+        </details>
+      </article>
+      <article class="card" data-os="mac">
+        <p class="flabel">mac · arm64 · x64</p>
+        <h3>macOS</h3>
+        <p class="meta">Apple silicon or Intel · .dmg</p>
+        <a class="btn btn-solid" href="https://github.com/harshil12345000/longhaul/releases/latest">Get it from Releases</a>
+        <details>
+          <summary>Opening an unsigned app</summary>
+          <p>The app is not signed or notarized yet. On macOS 14 and earlier, right click Longhaul in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again. On macOS 15 and later, try to open it once, then use <strong>System Settings, Privacy and Security, Open Anyway</strong>. If it says the app is damaged, run:</p>
+          <div class="term small">
+            <div class="term-bar"><span class="path">terminal</span><button class="copy-btn" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Longhaul.app">copy</button></div>
+            <pre tabindex="0" aria-label="Terminal command"><code><span class="pr">$</span> xattr -dr com.apple.quarantine /Applications/Longhaul.app</code></pre>
+          </div>
+        </details>
+      </article>
+    </div>
+    <p class="fine">The macOS build comes from the release workflow and has not yet been run on a real Mac. Only open builds downloaded from this project's Releases page.</p>
+  </div>
+</section>
+
+<section id="skill" class="section frame">
+  <div class="rail-in">
+    <p class="label num"><span class="tick" aria-hidden="true"></span><span class="br">[</span> <b>04</b> / 06 <span class="br">]</span> <span class="sep">·</span> the claude code skill</p>
+    <div class="split">
+      <div>
+        <h2>Prefer the terminal? Type <code>/longhaul</code>.</h2>
+        <p>The same idea as a Claude Code skill: plain prompts and Node scripts, nothing to build. It asks the hard questions first, writes a full plan with a runnable check on every task, holds a two agent debate after each milestone, keeps its state on disk with a heartbeat and a watchdog, and leaves a morning report that says what was checked and what was not.</p>
+        <p><a class="link" href="https://github.com/harshil12345000/longhaul/tree/main/skills/longhaul">Read the skill guide &#8594;</a></p>
+      </div>
+      <div class="stack">
+        <div class="term reveal">
+          <div class="term-bar"><span class="path">install the skill</span><button class="copy-btn" type="button" data-copy="git clone https://github.com/harshil12345000/longhaul.git&#10;cp -r longhaul/skills/longhaul ~/.claude/skills/longhaul">copy</button></div>
+          <pre tabindex="0" aria-label="Install commands"><code><span class="pr">$</span> git clone https://github.com/harshil12345000/longhaul.git
+<span class="pr">$</span> cp -r longhaul/skills/longhaul ~/.claude/skills/longhaul</code></pre>
+        </div>
+        <div class="term reveal">
+          <div class="term-bar"><span class="path">claude code</span><button class="copy-btn" type="button" data-copy="/longhaul build the settings page, work overnight">copy</button></div>
+          <pre tabindex="0" aria-label="Skill command"><code><span class="pr">&gt;</span> /longhaul build the settings page, work overnight<span class="cursor" aria-hidden="true"></span></code></pre>
+        </div>
+        <div class="term reveal">
+          <div class="term-bar"><span class="path">the app's kernel, headless</span><button class="copy-btn" type="button" data-copy="longhaul plan --repo . --goal &quot;Add CSV export&quot;&#10;longhaul run --repo . --plan plan.json --provider claude">copy</button></div>
+          <pre tabindex="0" aria-label="Kernel commands"><code><span class="dim"># build the CLI from source: cargo build --release -p longhaul-cli (in ide/)</span>
+<span class="pr">$</span> longhaul plan --repo . --goal "Add CSV export"      <span class="dim"># drafts and prints a plan; runs nothing</span>
+<span class="pr">$</span> longhaul run --repo . --plan plan.json --provider claude   <span class="dim"># plan.json: a plan file you wrote</span>
+<span class="dim"># then: digest, replay, verify-ledger (with --data-dir and --run)</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="section frame">
+  <div class="rail-in">
+    <p class="label num"><span class="tick" aria-hidden="true"></span><span class="br">[</span> <b>05</b> / 06 <span class="br">]</span> <span class="sep">·</span> what is real today</p>
+    <h2>Young, and honest about it.</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Status table">
+      <table>
+        <caption class="sr">Status of each part of Longhaul</caption>
+        <thead><tr><th scope="col">part</th><th scope="col">status</th><th scope="col">notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chat, accounts, rewind and fork, dictation, Smart startup</th><td><span class="pill ok">real</span></td><td>Used daily on Windows.</td></tr>
+          <tr><th scope="row">In-app browser for Claude, pick and annotate</th><td><span class="pill ok">real, new</span></td><td>Tested once, in a development build, with a real Claude Code call.</td></tr>
+          <tr><th scope="row">The <code>/longhaul</code> skill</th><td><span class="pill ok">real, early</span></td><td>Script tests pass. No full overnight run with real agents yet.</td></tr>
+          <tr><th scope="row">Checked jobs</th><td><span class="pill exp">experimental</span></td><td>Real runs so far are tiny: the first live job had two tasks and took under a minute.</td></tr>
+          <tr><th scope="row">Checked job versus a plain prompt</th><td><span class="pill exp">not better yet</span></td><td>On three small tasks, a plain <code>claude -p</code> passed more hidden tests at about a quarter of the cost. Fixes since; a larger benchmark comes next.</td></tr>
+          <tr><th scope="row">Inbox, Team and trust numbers in screenshots</th><td><span class="pill muted">demo data</span></td><td>The screenshots use the built-in demo.</td></tr>
+          <tr><th scope="row">macOS build</th><td><span class="pill muted">unverified</span></td><td>Made by the release workflow, not yet run on a real Mac.</td></tr>
+          <tr><th scope="row">Code signing</th><td><span class="pill muted">not yet</span></td><td>Windows and macOS builds are unsigned.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section frame">
+  <div class="rail-in">
+    <p class="label num"><span class="tick" aria-hidden="true"></span><span class="br">[</span> <b>06</b> / 06 <span class="br">]</span> <span class="sep">·</span> faq</p>
+    <div class="faq-grid">
+      <h2>Questions.</h2>
+      <div class="faq">
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. Longhaul is free and open source under the MIT license. You pay only for the agents you already use.</p>
+        </details>
+        <details>
+          <summary>Does it send my code anywhere?</summary>
+          <p>Longhaul itself has no server and no telemetry. Your code goes only where your agents send it: Claude Code to Anthropic, Codex to OpenAI, exactly as when you run them yourself. Dictation downloads a small speech model once and then runs on your computer.</p>
+        </details>
+        <details>
+          <summary>Does it need a subscription?</summary>
+          <p>It needs Claude Code signed in, with a Claude subscription or an API key, because Claude Code does the work. Codex is optional. You can add several accounts and pick one per chat.</p>
+        </details>
+        <details>
+          <summary>Which models does it use?</summary>
+          <p>Whatever your Claude Code offers: Haiku, Sonnet, Opus and Fable, at any effort level. Codex models through Codex. Another command line agent or an OpenAI compatible API can be added as a provider.</p>
+        </details>
+        <details>
+          <summary>Is it better than Claude Code?</summary>
+          <p>Not on small tasks: there a plain session is faster and cheaper, and Longhaul keeps them as plain chats. The bet is long, unattended work, where a check the model cannot edit and a rollback should matter. That is not proven yet, and the benchmark will be published either way.</p>
+        </details>
+        <details>
+          <summary>Will it push, merge or deploy?</summary>
+          <p>No. A job works on its own branch and stops there. You decide to keep it, open a PR or throw it away.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot frame">
+  <div class="rail-in foot-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 4.4 12 1 17.37 6.63 19.78 4.22 19.6 12 23 12 17.37 17.37 19.78 19.78 12 19.6 12 23 6.63 17.37 4.22 19.78 4.4 12 1 12 6.63 6.63 4.22 4.22Z M12 9.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2Z"/><path class="tooth" d="M12 1 17.37 6.63 12 4.4Z"/></svg>
+      <span>longhaul</span>
+    </div>
+    <p>MIT licensed. An independent project, not affiliated with Anthropic or OpenAI.</p>
+    <ul>
+      <li><a href="https://github.com/harshil12345000/longhaul">github</a></li>
+      <li><a href="https://github.com/harshil12345000/longhaul/releases">releases</a></li>
+      <li><a href="https://github.com/harshil12345000/longhaul/issues">issues</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

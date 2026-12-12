@@ -1,0 +1,16 @@
+[
+  { "wait": 1500 },
+  { "expect": { "testid": "jobs-filter" } },
+  { "expect": { "testid": "chat-moon", "after": 300 } },
+  { "click": "[data-testid=\"filter-jobs\"]", "settle": 300 },
+  { "expect": { "testid": "jobs-list" } },
+  { "expect": { "testid": "jobs-group-needs" } },
+  { "expect": { "testid": "job-row", "count": 3 } },
+  { "eval": "(() => { const badge = Number(document.querySelector('[data-testid=\"rail-badge-inbox\"]')?.textContent?.trim() || 0); const row = document.querySelector('[data-testid=\"job-row\"][data-run=\"night-run-12\"]')?.textContent || ''; const m = /(\\d+) needs? you/.exec(row); if (!badge || !m || Number(m[1]) !== badge) throw new Error('Needs you differs: rail ' + badge + ', job row ' + (m ? m[1] : 'none')); })()" },
+  { "expect": { "sel": "[data-testid=\"status-job\"]", "text": "need" } },
+  { "eval": "(() => { const badge = document.querySelector('[data-testid=\"rail-badge-inbox\"]')?.textContent?.trim(); const s = document.querySelector('[data-testid=\"status-job\"]')?.textContent || ''; if (!s.includes(badge + ' need')) throw new Error('status bar says ' + s + ' but the rail says ' + badge); })()" },
+  { "expect": { "sel": "[data-testid=\"quota-pill-claude\"]", "text": "% left" } },
+  { "expect": { "testid": "demo-badge" } },
+  { "click": "[data-testid=\"filter-chats\"]", "settle": 300 },
+  { "expect": { "testid": "project-list" } }
+]

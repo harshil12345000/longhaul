@@ -1,0 +1,18 @@
+[
+  {"wait": 1500},
+  {"click": "[data-testid=\"chat-new\"]", "settle": 600},
+  {"type": {"sel": "[data-testid=\"composer-input\"]", "text": "hi"}},
+  {"press": "Enter", "settle": 4000},
+  {"click": "[data-testid=\"vitals-context\"]", "settle": 700},
+  {"expect": {"testid": "session-card"}},
+  {"expect": {"testid": "vitals-startup"}},
+  {"expect": {"testid": "vitals-startup-tokens"}},
+  {"expect": {"testid": "vitals-setup-mcp", "text": "21"}},
+  {"expect": {"testid": "vitals-setup-skills", "text": "12"}},
+  {"expect": {"sel": "[data-testid=\"vitals-context-chip\"][data-kind=\"system\"]"}},
+  {"eval": "(() => { const chips = [...document.querySelectorAll('[data-testid=\"vitals-context-chip\"]')]; const sys = chips.find((c) => c.dataset.kind === 'system'); const n = document.querySelector('[data-testid=\"vitals-startup-tokens\"]').textContent.trim(); if (!sys.textContent.includes(n)) throw new Error('System and setup must be the measured startup ' + n + ', got ' + sys.textContent); })()"},
+  {"expect": {"testid": "slim-startup", "text": "Slim"}},
+  {"click": "[data-testid=\"slim-startup\"]", "settle": 400},
+  {"expect": {"sel": "[data-testid=\"slim-startup\"][aria-pressed=\"true\"]", "text": "from your next message"}},
+  {"eval": "document.querySelector('[data-testid=\"vitals-startup\"]').scrollIntoView({ block: 'center' })", "settle": 300}
+]

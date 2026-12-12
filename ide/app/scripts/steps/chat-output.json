@@ -1,0 +1,135 @@
+[
+ {
+  "wait": 1200
+ },
+ {
+  "click": "[data-testid=\"chat-new\"]",
+  "settle": 700
+ },
+ {
+  "click": "[data-testid=\"composer-permission\"] [data-mode=\"default\"]",
+  "settle": 300
+ },
+ {
+  "type": {
+   "sel": "[data-testid=\"composer-input\"]",
+   "text": "Build the landing page and take a screenshot"
+  }
+ },
+ {
+  "press": "Enter",
+  "settle": 300
+ },
+ {
+  "expect": {
+   "testid": "working-indicator",
+   "after": 300
+  }
+ },
+ {
+  "eval": "(() => { const v = document.querySelector('[data-testid=\"working-verb\"]')?.textContent ?? ''; if (!/\\u2026$/.test(v)) throw new Error('the working label is a playful verb, got: ' + v); })()"
+ },
+ {
+  "wait": 1600
+ },
+ {
+  "eval": "(() => { if (document.querySelector('[data-role=\"assistant\"] .thinking')) throw new Error('thinking of the live turn must sit in the working indicator, not in the transcript'); const t = document.querySelector('[data-testid=\"thinking-toggle\"]'); if (t.getAttribute('aria-expanded') !== 'false') throw new Error('the Thinking row is collapsed by default'); })()"
+ },
+ {
+  "click": "[data-testid=\"thinking-toggle\"]",
+  "settle": 300
+ },
+ {
+  "expect": {
+   "testid": "thinking-log",
+   "text": "Vite setup"
+  }
+ },
+ {
+  "eval": "(async () => { const seen = new Set(); const t0 = Date.now(); let last = ''; while (Date.now() - t0 < 4000) { last = document.querySelector('[data-testid=\"working-verb\"]')?.textContent ?? ''; if (seen.size && [...seen].pop() === last) {} else seen.add(last); await new Promise((r) => setTimeout(r, 200)); } if (seen.size < 2) throw new Error('the verb turns over every few seconds, saw: ' + [...seen].join(' | ')); })()"
+ },
+ {
+  "eval": "document.querySelector('[data-testid=\"composer-input\"]').focus()"
+ },
+ {
+  "eval": "(async () => { const t0 = Date.now(); while (Date.now() - t0 < 12000) { const t = [...document.querySelectorAll('[data-testid=\"toast\"]')].find((x) => x.textContent.includes('Opened a preview of localhost:5173')); if (t) { const a = document.activeElement; if (a?.getAttribute('data-testid') !== 'composer-input') throw new Error('the preview took focus from the composer: ' + a?.outerHTML.slice(0, 80)); if (!document.querySelector('[data-testid=\"panel-tab-preview\"][aria-selected=\"true\"]')) throw new Error('the panel is not on the Preview tab'); return; } await new Promise((r) => setTimeout(r, 100)); } throw new Error('no toast: Opened a preview of localhost:5173'); })()"
+ },
+ {
+  "click": "[data-testid=\"toast\"] button >> text=Close it",
+  "settle": 400
+ },
+ {
+  "expect": {
+   "testid": "right-panel",
+   "count": 0
+  }
+ },
+ {
+  "eval": "(() => { const c = JSON.parse(localStorage.getItem('longhaul.chat.previewClosed') || '{}'); if (!Object.values(c).some((l) => l.includes('http://localhost:5173'))) throw new Error('closing the preview is remembered for that URL in this chat'); })()"
+ },
+ {
+  "eval": "(async () => { const t0 = Date.now(); while (Date.now() - t0 < 12000) { if (!document.querySelector('[data-testid=\"working-indicator\"]')) return; await new Promise((r) => setTimeout(r, 150)); } throw new Error('the turn did not end'); })()",
+  "settle": 500
+ },
+ {
+  "expect": {
+   "testid": "right-panel",
+   "count": 0
+  }
+ },
+ {
+  "expect": {
+   "testid": "preview-auto-open",
+   "text": "localhost:5173"
+  }
+ },
+ {
+  "expect": {
+   "testid": "chat-image",
+   "count": 2
+  }
+ },
+ {
+  "eval": "(() => { const i = document.querySelector('[data-testid=\"chat-image\"] img'); if (!i.alt || !i.src.startsWith('data:image/')) throw new Error('image needs alt text and a local data URL'); if (i.getBoundingClientRect().width > 481) throw new Error('thumbnail wider than 480 px'); })()"
+ },
+ {
+  "click": "[data-testid=\"chat-image\"] button",
+  "settle": 400
+ },
+ {
+  "expect": {
+   "testid": "image-lightbox",
+   "text": "screenshots/home-desktop.png"
+  }
+ },
+ {
+  "expect": {
+   "testid": "image-copy-path"
+  }
+ },
+ {
+  "expect": {
+   "testid": "image-open-files"
+  }
+ },
+ {
+  "press": "Escape",
+  "settle": 300
+ },
+ {
+  "click": "[data-testid=\"preview-auto-open\"] button",
+  "settle": 500
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"panel-tab-preview\"][aria-selected=\"true\"]"
+  }
+ },
+ {
+  "eval": "(() => { const l = document.querySelector('[role=\"log\"]'); l.scrollTop = 0; })()",
+  "settle": 500
+ },
+ {
+  "eval": "(async () => { const l = document.querySelector('[role=\"log\"]'); for (let k = 0; k < 30; k++) { const b = [...document.querySelectorAll('[data-role=\"assistant\"] .thinking button')].find((x) => /Thought for/.test(x.textContent)); if (b) return; l.scrollTop += 120; await new Promise((r) => setTimeout(r, 80)); } throw new Error('a past turn keeps a collapsed Thought for row'); })()"
+ }
+]

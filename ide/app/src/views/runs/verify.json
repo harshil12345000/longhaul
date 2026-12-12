@@ -1,0 +1,155 @@
+{
+  "testids": [
+    "job-panel",
+    "job-tree",
+    "obligation-tree",
+    "night-timeline",
+    "safety-card",
+    "back-to-chat"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "wait": 1200
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"job-panel\"].full",
+        "after": 1500
+      }
+    },
+    {
+      "expect": {
+        "testid": "obligation-row",
+        "after": 1500
+      }
+    },
+    {
+      "expect": {
+        "testid": "night-timeline",
+        "text": "kept"
+      }
+    },
+    {
+      "expect": {
+        "testid": "open-digest"
+      }
+    },
+    {
+      "expect": {
+        "testid": "safety-card",
+        "text": "Safe to leave running"
+      }
+    },
+    {
+      "expect": {
+        "testid": "fuel-meter"
+      }
+    },
+    {
+      "expect": {
+        "testid": "quota-pills",
+        "text": "% left"
+      }
+    },
+    {
+      "expect": {
+        "testid": "back-to-chat",
+        "text": "Back to the chat"
+      }
+    },
+    {
+      "expect": {
+        "testid": "rail-runs",
+        "count": 0
+      }
+    },
+    {
+      "expect": {
+        "testid": "replay-bar",
+        "count": 0
+      }
+    },
+    {
+      "expect": {
+        "testid": "run-list",
+        "count": 0
+      }
+    },
+    {
+      "expect": {
+        "testid": "new-run",
+        "count": 0
+      }
+    },
+    {
+      "click": "[data-testid=\"job-tree\"] [data-testid=\"obligation-row\"] >> nth=1",
+      "settle": 400
+    },
+    {
+      "expect": {
+        "testid": "inspector",
+        "text": "How it is checked",
+        "after": 300
+      }
+    },
+    {
+      "click": "[data-testid=\"inspector-back\"]",
+      "settle": 300
+    },
+    {
+      "click": "[data-testid=\"night-timeline\"] .chip >> text=Thrown away",
+      "settle": 300
+    },
+    {
+      "eval": "(() => { const rows = [...document.querySelectorAll('[data-testid=\"night-timeline\"] li')]; if (!rows.length || rows.some((r) => !r.classList.contains('thrown'))) throw new Error('the Thrown away filter shows other rows'); })()"
+    },
+    {
+      "click": "[data-testid=\"night-timeline\"] .chip >> text=Everything",
+      "settle": 300
+    },
+    {
+      "click": "[data-testid=\"job-tree\"] [data-testid=\"prove-it\"] >> nth=0",
+      "settle": 600
+    },
+    {
+      "expect": {
+        "testid": "proof-before",
+        "text": "FAIL",
+        "after": 300
+      }
+    },
+    {
+      "expect": {
+        "testid": "proof-after",
+        "text": "passed"
+      }
+    },
+    {
+      "eval": "(() => { setTimeout(() => location.assign('/?run=night-run-11#runs'), 0); })()",
+      "settle": 300
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=\"job-panel\"][data-run=\"night-run-11\"]",
+        "after": 1500
+      }
+    },
+    {
+      "expect": {
+        "testid": "back-to-chat",
+        "text": "Back to the chat"
+      }
+    },
+    {
+      "expect": {
+        "testid": "prove-it"
+      }
+    }
+  ]
+}

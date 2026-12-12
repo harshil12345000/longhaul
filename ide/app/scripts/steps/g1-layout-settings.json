@@ -1,0 +1,18 @@
+[
+  {"wait": 1500},
+  {"expect": {"testid": "rail-memory"}},
+  {"click": "[data-testid=\"rail-settings\"]", "settle": 800},
+  {"click": "[data-testid=\"settings-nav-general\"]", "settle": 400},
+  {"eval": "document.querySelector('[data-testid=\"settings-layout\"]').scrollIntoView({ block: 'center' })", "settle": 200},
+  {"expect": {"testid": "layout-reset"}},
+  {"expect": {"sel": "[data-testid=\"layout-reset\"][disabled]"}},
+  {"expect": {"testid": "layout-rail-show-chat", "count": 0}},
+  {"click": "[data-testid=\"layout-rail-show-memory\"]", "settle": 300},
+  {"expect": {"testid": "rail-memory", "count": 0}},
+  {"eval": "(() => { const n = document.querySelector('[data-testid=\"layout-rail-taste\"] [role=\"button\"]'); n.focus(); n.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', altKey: true, bubbles: true })); })()", "settle": 300},
+  {"eval": "(() => { const n = document.querySelector('[data-testid=\"layout-rail-taste\"] [role=\"button\"]'); n.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', altKey: true, bubbles: true })); })()", "settle": 400},
+  {"eval": "(() => { const ids = [...document.querySelectorAll('[data-testid=\"rail\"] [data-testid^=\"rail-\"]')].map((b) => b.dataset.testid).filter((t) => !t.startsWith('rail-badge')); if (ids[1] !== 'rail-taste') throw new Error('Style should be second on the rail: ' + ids.join(',')); })()"},
+  {"click": "[data-testid=\"layout-reset\"]", "settle": 400},
+  {"expect": {"testid": "rail-memory"}},
+  {"eval": "(() => { const ids = [...document.querySelectorAll('[data-testid=\"rail\"] [data-testid^=\"rail-\"]')].map((b) => b.dataset.testid).filter((t) => !t.startsWith('rail-badge')); if (ids.slice(0, 5).join(',') !== 'rail-chat,rail-review,rail-memory,rail-taste,rail-library') throw new Error('Reset layout did not bring the default rail back: ' + ids.join(',')); })()"}
+]

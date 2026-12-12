@@ -1,0 +1,119 @@
+/* Design tokens. Dark is the primary theme. Do not hardcode colors in components; use these. */
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/600.css";
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  /* surfaces */
+  --bg-0: oklch(0.145 0.004 75); /* #0b0a08 frame */
+  --bg-1: oklch(0.175 0.005 75); /* #12100e canvas */
+  --bg-2: oklch(0.205 0.006 75); /* #191714 panel, card */
+  --bg-3: oklch(0.245 0.007 75); /* #22201d hover, raised */
+  --bg-4: oklch(0.290 0.008 75); /* #2e2b27 selected, overlay */
+  /* borders */
+  --border-subtle: oklch(0.300 0.008 75); /* #302d29 dividers (decorative) */
+  --border-strong: oklch(0.400 0.009 75); /* #4b4742 cards, panes */
+  --border-control: oklch(0.500 0.008 80); /* #66635e input edges, 3.31:1 on bg-0 */
+  /* text */
+  --text-1: oklch(0.95 0.006 85); /* #f0eeea */
+  --text-2: oklch(0.80 0.008 80); /* #c0bdb8 */
+  --text-3: oklch(0.66 0.008 80); /* #95928d */
+  --text-disabled: oklch(0.50 0.008 80); /* #66635e (inactive, exempt) */
+  /* accent */
+  /* Hue comes from Settings > Appearance (--accent-hue on <html>, default 88 brass). L and C are fixed per theme,
+     so contrast stays close to the measured AA values for any hue. */
+  --accent: oklch(0.83 0.135 var(--accent-hue, 88)); /* #ecc254 at 88 */
+  --accent-ink: oklch(0.20 0.03 var(--accent-hue, 88)); /* #1c1505 text on accent */
+  --accent-wash: oklch(0.83 0.135 var(--accent-hue, 88) / 0.12);
+  --accent-text: var(--accent); /* accent colored text; light uses text-1 (accent fails AA on light bg-4) */
+  --focus-ring: 0 0 0 2px var(--bg-1), 0 0 0 4px var(--accent);
+  /* semantic */
+  --success: oklch(0.78 0.14 152); /* #6ad18a */
+  --warn: oklch(0.76 0.15 52); /* #fa934e */
+  --danger: oklch(0.70 0.17 25); /* #f66d67 */
+  --info: oklch(0.76 0.10 235); /* #6dbbe8 */
+  /* run status (always paired with a glyph, never color alone) */
+  --st-running: var(--accent);   /* glyph: wheel tooth */
+  --st-quota: var(--info);       /* glyph: hourglass */
+  --st-needs-you: var(--warn);   /* glyph: filled diamond */
+  --st-retired: var(--success);  /* glyph: check */
+  --st-parked: var(--text-3);    /* glyph: pause bars */
+  --st-failed: var(--danger);    /* glyph: x */
+  --shadow-overlay: 0 16px 40px -12px oklch(0 0 0 / 0.6), 0 0 0 1px var(--border-strong);
+  --highlight-top: inset 0 1px 0 oklch(1 0 0 / 0.04);
+}
+
+[data-theme="light"] { /* set data-theme on <html> so var() refs resolve per theme */
+  color-scheme: light;
+  --bg-0: oklch(0.985 0.003 85); /* #fbfaf8 */
+  --bg-1: oklch(0.965 0.004 85); /* #f5f3f0 */
+  --bg-2: oklch(0.945 0.005 85); /* #eeede9 */
+  --bg-3: oklch(0.915 0.006 85); /* #e5e3de */
+  --bg-4: oklch(0.885 0.007 85); /* #dbd9d4 */
+  --border-subtle: oklch(0.88 0.006 85); /* #d9d7d3 */
+  --border-strong: oklch(0.78 0.008 85); /* #bab7b2 */
+  --border-control: oklch(0.64 0.006 75); /* #8e8c88, 3.22:1 on bg-0 */
+  --text-1: oklch(0.22 0.008 75); /* #1d1a17 */
+  --text-2: oklch(0.40 0.008 75); /* #4a4743 */
+  --text-3: oklch(0.47 0.008 75); /* #5d5a56 */
+  --text-disabled: oklch(0.64 0.006 75); /* #8e8c88 */
+  --accent: oklch(0.51 0.11 calc(var(--accent-hue, 88) - 13)); /* #8a5b00 at 88 */
+  --accent-ink: oklch(0.99 0.01 var(--accent-hue, 88)); /* #fffcf4 */
+  --accent-wash: oklch(0.51 0.11 calc(var(--accent-hue, 88) - 13) / 0.10);
+  --accent-text: var(--text-1);
+  --success: oklch(0.50 0.13 152); /* #05773b */
+  --warn: oklch(0.54 0.15 48); /* #b14c00 */
+  --danger: oklch(0.52 0.18 25); /* #ba2b2e */
+  --info: oklch(0.50 0.11 240); /* #0e6a9b */
+  --st-parked: var(--text-3);
+  --shadow-overlay: 0 16px 40px -12px oklch(0.2 0.01 75 / 0.22), 0 0 0 1px var(--border-strong);
+  --highlight-top: inset 0 1px 0 oklch(1 0 0 / 0.7);
+}
+
+:root {
+  /* type */
+  --font-ui: "Instrument Sans Variable", "Segoe UI Variable Text", system-ui, sans-serif;
+  --font-mono: "Commit Mono", "Cascadia Mono", ui-monospace, monospace;
+  --wdth-ui: 100; --wdth-dense: 87.5;
+  --fs-11: 0.6875rem; --fs-12: 0.75rem; --fs-13: 0.8125rem; /* UI base */
+  --fs-14: 0.875rem; --fs-16: 1rem; --fs-20: 1.25rem; --fs-24: 1.5rem; --fs-32: 2rem;
+  --lh-tight: 1.2; --lh-ui: 1.4; --lh-prose: 1.6; --lh-code: 1.5;
+  --tracking-display: -0.015em; --tracking-caps: 0.04em;
+  --w-regular: 420; --w-medium: 520; --w-strong: 620;
+  /* space (4 px unit) */
+  --space-unit: 4px;
+  --s-0: 2px; --s-1: 4px; --s-2: 6px; --s-3: 8px; --s-4: 12px; --s-5: 16px;
+  --s-6: 20px; --s-7: 24px; --s-8: 32px; --s-9: 48px; --s-10: 64px;
+  /* radii: small, mechanical */
+  --radius-xs: 3px;  /* chip, kbd */
+  --radius-sm: 5px;  /* button, input, row */
+  --radius-md: 8px;  /* card, panel */
+  --radius-lg: 12px; /* palette, dialog */
+  /* density */
+  --control-height: 28px; --row-height: 28px; --border-width: 1px;
+  /* motion */
+  --dur-instant: 80ms; --dur-fast: 120ms; --dur-base: 180ms; --dur-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-detent: cubic-bezier(0.3, 1.45, 0.5, 1); /* the ratchet click */
+  font-family: var(--font-ui); font-size: var(--fs-13); line-height: var(--lh-ui);
+  font-variation-settings: "wdth" var(--wdth-ui);
+  font-feature-settings: "tnum" 1; /* numbers never jitter */
+}
+
+[data-density="compact"] { --control-height: 24px; --row-height: 22px; --s-4: 10px; --s-5: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --ease-detent: linear; }
+}
+
+/* In-app reduced motion toggle (Settings > Appearance), same effect as the media query. */
+[data-motion="reduce"] { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --ease-detent: linear; }
+
+/* Shell metrics. */
+:root {
+  --titlebar-height: 32px; --rail-width: 44px; --sidebar-width: 248px; --tabstrip-height: 34px;
+  --statusbar-height: 24px; --dock-header-height: 30px;
+}
+[data-density="compact"] { --rail-width: 40px; --tabstrip-height: 30px; --statusbar-height: 22px; }

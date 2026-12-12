@@ -1,0 +1,68 @@
+[
+ {
+  "wait": 1200
+ },
+ {
+  "click": "[data-testid=\"chat-new\"]",
+  "settle": 600
+ },
+ {
+  "expect": {
+   "testid": "job-explainer",
+   "text": "What is a job?"
+  }
+ },
+ {
+  "eval": "(() => { const b = document.querySelector('[data-testid=\"job-explainer-toggle\"]'); if (innerHeight < 860 && b.getAttribute('aria-expanded') !== 'false') throw new Error('a short window should start with the one line'); if (b.getAttribute('aria-expanded') === 'false') b.click(); })()",
+  "settle": 200
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"job-explainer\"]",
+   "text": "Checked jobs are new and still being proven."
+  }
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"job-explainer\"]",
+   "text": "Prove it"
+  }
+ },
+ {
+  "click": "[data-testid=\"job-explainer-toggle\"]",
+  "settle": 200
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"job-explainer-toggle\"][aria-expanded=\"false\"]"
+  }
+ },
+ {
+  "eval": "const p = JSON.parse(localStorage.getItem('longhaul.browser.prefs') || '{}'); if (p.jobCardCollapsed !== true) throw new Error('collapse not remembered: ' + JSON.stringify(p))"
+ },
+ {
+  "eval": "setTimeout(() => location.reload(), 0)"
+ },
+ {
+  "wait": 3000
+ },
+ {
+  "click": "[data-testid=\"chat-new\"]",
+  "settle": 600
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"job-explainer-toggle\"][aria-expanded=\"false\"]"
+  }
+ },
+ {
+  "click": "[data-testid=\"job-explainer-toggle\"]",
+  "settle": 200
+ },
+ {
+  "expect": {
+   "sel": "[data-testid=\"job-explainer\"]",
+   "text": "Approve and start"
+  }
+ }
+]

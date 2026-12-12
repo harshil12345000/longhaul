@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" role="img" aria-labelledby="rat-arch-title rat-arch-desc">
+<title id="rat-arch-title">Longhaul architecture</title>
+<desc id="rat-arch-desc">Events from a person, the operating system and the quota window are appended to a hash chained ledger inside a deterministic kernel. The policy picks an obligation from the folded ledger, the context compiler builds a closure, and a stateless model episode runs on the job branch in your checkout. The episode returns a changeset to the check runner. The retire unit applies a verified changeset to the one checkout and records every step in the ledger. Nothing runs on a timer.</desc>
+<defs>
+<pattern id="rat-arch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect class="dotg" x="0" y="0" width="1.5" height="1.5"/></pattern>
+<marker id="rat-arch-m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="mk" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="rat-arch-ma" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="mk acc" d="M0 0 L8 4 L0 8 Z"/></marker>
+<style>
+:root{--bg:#fbfaf8;--grid:#dbd9d4;--node:#ffffff;--line:#b9b9b0;--ink:#18181a;--muted:#5a5a54;--accent:#8a5b00;--tint:#f6efdc}
+@media (prefers-color-scheme:dark){:root{--bg:#12100e;--grid:#2e2b27;--node:#191714;--line:#4b4742;--ink:#f0eeea;--muted:#a8a5a0;--accent:#ecc254;--tint:#2a2414}}
+text{font-family:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,Menlo,monospace;fill:var(--ink)}
+.title{font-size:15px;font-weight:700;letter-spacing:.14em}
+.tsub{font-size:11px;fill:var(--muted)}
+.lab{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-anchor:middle}
+.sub{font-size:9.5px;letter-spacing:.02em;fill:var(--muted);text-anchor:middle}
+.zone{font-size:10px;letter-spacing:.12em;fill:var(--muted)}
+.lbl{font-size:10px;letter-spacing:.06em;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:10px;stroke-linejoin:miter}
+.note{font-size:10.5px;fill:var(--muted)}
+.bg{fill:var(--bg)}
+.dotg{fill:var(--grid)}
+.frame{fill:none;stroke:var(--line);stroke-width:1}
+.kernel{fill:var(--bg);stroke:var(--muted);stroke-width:1}
+.box{fill:var(--node);stroke:var(--line);stroke-width:1}
+.focal .box{fill:var(--tint);stroke:var(--accent);stroke-width:1.25}
+.dash .box{stroke-dasharray:4 3}
+.c{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}
+.c.acc{stroke:var(--accent)}
+.mk{fill:var(--muted)}
+.mk.acc{fill:var(--accent)}
+.dot{fill:var(--muted)}
+</style>
+</defs>
+<rect class="bg" width="980" height="600"/>
+<rect width="980" height="600" fill="url(#rat-arch-grid)"/>
+<rect class="frame" x="0.5" y="0.5" width="979" height="599"/>
+
+<text class="title" x="30" y="36">LONGHAUL</text>
+<text class="tsub" x="30" y="54">a task driven agent kernel. No heartbeat, no cron: every step is caused by an event.</text>
+
+<!-- zone labels -->
+<text class="zone" x="30" y="84">EVENTS IN</text>
+<text class="zone" x="270" y="88">KERNEL: DETERMINISTIC CODE, NO MODEL CALLS</text>
+<text class="zone" x="780" y="176">MODEL COPROCESSOR, UNTRUSTED</text>
+
+<!-- kernel panel -->
+<rect class="kernel" x="250" y="70" width="480" height="420"/>
+
+<!-- ARROWS first -->
+<!-- events bus -->
+<path class="c" d="M210 124 H290" marker-end="url(#rat-arch-m)"/>
+<path class="c" d="M230 124 V304"/>
+<path class="c" d="M210 214 H230"/>
+<path class="c" d="M210 304 H230"/>
+<circle class="dot" cx="230" cy="214" r="2.5"/>
+<circle class="dot" cx="230" cy="304" r="2.5"/>
+<!-- ledger to policy: fold -->
+<path class="c" d="M375 164 V210" marker-end="url(#rat-arch-m)"/>
+<text class="lbl" x="398" y="191">fold</text>
+<!-- policy to compiler: pick -->
+<path class="c" d="M460 240 H520" marker-end="url(#rat-arch-m)"/>
+<text class="lbl" x="490" y="232">pick</text>
+<!-- compiler to episodes: closure -->
+<path class="c" d="M690 240 H780" marker-end="url(#rat-arch-m)"/>
+<text class="lbl" x="735" y="232">closure</text>
+<!-- episodes to check runner: changeset -->
+<path class="c acc" d="M780 285 H710 V360 H690" marker-end="url(#rat-arch-ma)"/>
+<text class="lbl" x="745" y="277">changeset</text>
+<!-- check runner to retire: verdict -->
+<path class="c acc" d="M520 360 H460" marker-end="url(#rat-arch-ma)"/>
+<text class="lbl" x="490" y="352">verdict</text>
+<!-- retire to ledger: every state change is an append -->
+<path class="c" d="M290 360 H270 V148 H290" marker-end="url(#rat-arch-m)"/>
+<!-- retire to checkout -->
+<path class="c" d="M375 390 V452 H780" marker-end="url(#rat-arch-m)"/>
+<text class="lbl" x="580" y="444">apply, rerun checks, commit</text>
+<!-- checkout to episodes: snapshot -->
+<path class="c" d="M865 422 V310" marker-end="url(#rat-arch-m)"/>
+<text class="lbl" x="857" y="372" style="text-anchor:end">base snapshot</text>
+
+<!-- NODES -->
+<!-- events -->
+<g>
+<rect class="box" x="30" y="94" width="180" height="60"/>
+<text class="lab" x="120" y="116">PERSON</text>
+<text class="sub" x="120" y="132">note, answer, stop, veto</text>
+<text class="sub" x="120" y="144">dropped in inbox/</text>
+</g>
+<g>
+<rect class="box" x="30" y="184" width="180" height="60"/>
+<text class="lab" x="120" y="206">OS</text>
+<text class="sub" x="120" y="222">child exit, lease timer,</text>
+<text class="sub" x="120" y="234">wake timer, file watch</text>
+</g>
+<g>
+<rect class="box" x="30" y="274" width="180" height="60"/>
+<text class="lab" x="120" y="296">QUOTA</text>
+<text class="sub" x="120" y="312">limit event with a</text>
+<text class="sub" x="120" y="324">reset time, one shot timer</text>
+</g>
+
+<!-- kernel modules -->
+<g class="focal">
+<rect class="box" x="290" y="104" width="400" height="60"/>
+<text class="lab" x="490" y="128">LEDGER</text>
+<text class="sub" x="490" y="146">hash chained, append only, the only state</text>
+</g>
+<g>
+<rect class="box" x="290" y="210" width="170" height="60"/>
+<text class="lab" x="375" y="231">POLICY</text>
+<text class="sub" x="375" y="247">value of computation,</text>
+<text class="sub" x="375" y="259">quota price, measure</text>
+</g>
+<g>
+<rect class="box" x="520" y="210" width="170" height="60"/>
+<text class="lab" x="605" y="231">CONTEXT COMPILER</text>
+<text class="sub" x="605" y="247">working set, derived</text>
+<text class="sub" x="605" y="259">digests, cache order</text>
+</g>
+<g>
+<rect class="box" x="290" y="330" width="170" height="60"/>
+<text class="lab" x="375" y="351">RETIRE</text>
+<text class="sub" x="375" y="367">optimistic concurrency,</text>
+<text class="sub" x="375" y="379">green tree invariant</text>
+</g>
+<g class="focal">
+<rect class="box" x="520" y="330" width="170" height="60"/>
+<text class="lab" x="605" y="351">CHECK RUNNER</text>
+<text class="sub" x="605" y="367">tests, invariants, diffs;</text>
+<text class="sub" x="605" y="379">the only source of truth</text>
+</g>
+
+<!-- outside the kernel -->
+<g class="dash">
+<rect class="box" x="780" y="190" width="170" height="120"/>
+<text class="lab" x="865" y="214">EPISODES</text>
+<text class="sub" x="865" y="234">claude -p, codex exec, mock</text>
+<text class="sub" x="865" y="248">stateless, short, bounded</text>
+<text class="sub" x="865" y="262">one at a time, in your</text>
+<text class="sub" x="865" y="274">checkout on the job branch</text>
+<text class="sub" x="865" y="296">returns a proposal only</text>
+</g>
+<g>
+<rect class="box" x="780" y="422" width="170" height="60"/>
+<text class="lab" x="865" y="444">CHECKOUT</text>
+<text class="sub" x="865" y="460">one copy, one writer,</text>
+<text class="sub" x="865" y="472">always passes its checks</text>
+</g>
+
+<!-- notes -->
+<text class="note" x="30" y="524">No periodic timer exists. The kernel wakes on a child exit, a lease expiry, a quota reset, a file in inbox/, or its own start.</text>
+<text class="note" x="30" y="542">Only the kernel marks work done, and only by running a check. A model saying done is recorded and ignored.</text>
+<text class="note" x="30" y="560">Every box changes state by appending to the ledger.</text>
+<text class="note" x="30" y="578">Brass marks the two parts the design trusts: the ledger and the check runner. Dashed marks the untrusted model side.</text>
+</svg>

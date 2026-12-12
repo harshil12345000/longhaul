@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "rooms": [
+    { "id": 1, "title": "Atlas", "seats": 8 },
+    { "id": 2, "title": "boreal", "seats": 4 }
+  ],
+  "bookings": [
+    { "id": 7, "room": 1, "from": 1893492000000, "to": 1893495600000, "name": "Quarterly review" }
+  ]
+}

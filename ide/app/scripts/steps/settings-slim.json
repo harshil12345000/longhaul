@@ -1,0 +1,15 @@
+[
+  { "wait": 1200 },
+  { "click": "[data-testid=\"settings-nav-providers\"]", "settle": 500 },
+  { "expect": { "sel": "[data-setting=\"providers.slim_startup\"]", "text": "Slim startup" } },
+  { "expect": { "sel": "[data-setting=\"providers.slim_startup\"]", "text": "Stronger: skips your global MCP servers, skills, plugins and hooks. Smallest start, but your own tools and hook checks are off." } },
+  { "expect": { "sel": "[data-testid=\"slim-startup\"][aria-checked=\"false\"]", "count": 1 } },
+  { "click": "[data-testid=\"slim-startup\"]", "settle": 500 },
+  { "expect": { "sel": "[data-testid=\"slim-startup\"][aria-checked=\"true\"]", "count": 1, "after": 300 } },
+  { "type": { "sel": "[data-testid=\"settings-search\"] input, input[data-testid=\"settings-search\"]", "text": "mcp" } },
+  { "expect": { "sel": "[data-setting=\"providers.slim_startup\"]", "visible": true, "after": 400 } },
+  { "expect": { "sel": "[data-setting=\"appearance.theme\"]", "count": 0 } },
+  { "type": { "sel": "[data-testid=\"settings-search\"] input, input[data-testid=\"settings-search\"]", "text": "" } },
+  { "click": "[data-testid=\"settings-nav-providers\"]", "settle": 500 },
+  { "eval": "document.querySelector('[data-setting=\"providers.slim_startup\"]').scrollIntoView({ block: 'center' })", "settle": 300 }
+]

@@ -1,0 +1,15 @@
+[
+  { "wait": 1200 },
+  { "click": "[data-testid=\"rail-chat\"]", "settle": 900 },
+  { "expect": { "testid": "chat-search" } },
+  { "type": { "sel": "[data-testid=\"chat-search\"]", "text": "zzzz nothing" } },
+  { "expect": { "testid": "chat-search-empty", "after": 900 } },
+  { "type": { "sel": "[data-testid=\"chat-search\"]", "text": "" } },
+  { "expect": { "testid": "project-list", "after": 300 } },
+  { "type": { "sel": "[data-testid=\"chat-search\"]", "text": "hero" } },
+  { "expect": { "testid": "chat-search-hit", "text": "hero", "after": 900 } },
+  { "expect": { "testid": "project-list", "count": 0 } },
+  { "click": "[data-testid=\"chat-search-hit\"]", "settle": 900 },
+  { "expect": { "testid": "chat-list", "text": "hero", "after": 900 } },
+  { "expect": { "testid": "chat-search-hit" } }
+]

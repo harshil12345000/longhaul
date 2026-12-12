@@ -1,0 +1,7 @@
+[
+  { "wait": 1500 },
+  { "expect": { "testid": "digest-sentence", "text": "While you were away" } },
+  { "eval": "(() => { const badge = document.querySelector('[data-testid=\"rail-badge-inbox\"]')?.textContent?.trim(); const s = document.querySelector('[data-testid=\"digest-sentence\"]')?.textContent || ''; if (!badge || !s.includes(badge + ' need')) throw new Error('digest says ' + s.replace(/\\s+/g, ' ') + ' but the rail says ' + badge); })()" },
+  { "expect": { "sel": "[data-testid=\"morning-digest\"] .num", "count": 0 } },
+  { "expect": { "testid": "trust-ledger" } }
+]

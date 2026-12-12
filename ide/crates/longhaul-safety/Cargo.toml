@@ -1,0 +1,26 @@
+[package]
+name = "longhaul-safety"
+description = "Longhaul repository safety: git wrapper, episode guard, oracles, process trees"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+longhaul-core = { path = "../longhaul-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "sync", "io-util", "fs", "signal"] }
+sha2 = "0.11"
+hex = "0.4"
+regex = "1"
+ignore = "0.4"
+process-wrap = { version = "11", features = ["tokio1", "job-object", "creation-flags", "kill-on-drop"] }
+
+[dev-dependencies]
+tempfile = "3"
+proptest = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "sync", "io-util", "fs", "signal", "test-util"] }
+

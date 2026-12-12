@@ -1,0 +1,8 @@
+[
+  {"wait": 800},
+  {"expect": {"testid": "library-error"}},
+  {"expect": {"testid": "library-error-reason", "text": "did not answer"}},
+  {"expect": {"testid": "library-retry", "text": "Retry"}},
+  {"click": "[data-testid=library-retry]", "settle": 500},
+  {"expect": {"testid": "library-error"}}
+]

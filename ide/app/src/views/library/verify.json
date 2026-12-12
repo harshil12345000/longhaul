@@ -1,0 +1,88 @@
+{
+  "testids": [
+    "library-tabs",
+    "library-skills",
+    "library-plugins",
+    "library-connectors",
+    "library-agents",
+    "library-new-skill"
+  ],
+  "clicks": [],
+  "evals": [],
+  "sizes": "980x620,1100x700,1440x900",
+  "steps": [
+    {
+      "expect": {
+        "testid": "library-row",
+        "count": 12
+      }
+    },
+    {
+      "click": "[data-testid=library-new-skill]"
+    },
+    {
+      "type": {
+        "sel": "[data-testid=new-skill-name]",
+        "text": "review-checkout-copy"
+      }
+    },
+    {
+      "type": {
+        "sel": "[data-testid=new-skill-description]",
+        "text": "Use when writing text on checkout pages."
+      }
+    },
+    {
+      "click": "[data-testid=new-skill-create]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=library-row][data-id=review-checkout-copy]",
+        "after": 600
+      }
+    },
+    {
+      "expect": {
+        "testid": "library-row",
+        "count": 13
+      }
+    },
+    {
+      "click": "[data-testid=library-connectors]"
+    },
+    {
+      "expect": {
+        "testid": "connector-status",
+        "count": 6,
+        "after": 200
+      }
+    },
+    {
+      "click": "[data-testid=library-toggle] >> nth=0"
+    },
+    {
+      "expect": {
+        "testid": "library-confirm",
+        "text": "mcp__playwright"
+      }
+    },
+    {
+      "click": "[data-testid=library-confirm-yes]"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=library-row][data-id=playwright] [data-testid=library-toggle][aria-checked=false]",
+        "after": 600
+      }
+    },
+    {
+      "click": "[data-testid=toast] button:has-text(\"Undo\")"
+    },
+    {
+      "expect": {
+        "sel": "[data-testid=library-row][data-id=playwright] [data-testid=library-toggle][aria-checked=true]",
+        "after": 600
+      }
+    }
+  ]
+}

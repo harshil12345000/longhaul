@@ -1,0 +1,18 @@
+[
+  {"wait": 1500},
+  {"click": "[data-testid=\"chat-new\"]", "settle": 600},
+  {"type": {"sel": "[data-testid=\"composer-input\"]", "text": "hi"}},
+  {"press": "Enter", "settle": 4000},
+  {"expect": {"testid": "vitals-context", "text": "of 200k"}},
+  {"expect": {"testid": "vitals-pending", "count": 0}},
+  {"click": "[data-testid=\"composer-model\"]", "settle": 500},
+  {"click": "[data-testid=\"model-card\"]:has-text(\"Haiku\")", "settle": 500},
+  {"press": "Escape", "settle": 400},
+  {"expect": {"testid": "vitals-context", "text": "of 1.0M"}},
+  {"expect": {"testid": "vitals-pending", "text": "Next message: Haiku"}},
+  {"click": "[data-testid=\"composer-model\"]", "settle": 500},
+  {"click": "[data-testid=\"model-card\"]:has-text(\"Sonnet\")", "settle": 500},
+  {"press": "Escape", "settle": 400},
+  {"expect": {"testid": "vitals-context", "text": "of 200k"}},
+  {"expect": {"testid": "vitals-pending", "count": 0}}
+]
